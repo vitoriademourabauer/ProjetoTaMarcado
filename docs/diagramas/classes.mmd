@@ -1,32 +1,36 @@
 classDiagram
+    direction LR
+
     class Usuario {
-        -Long id
-        -String nome
-        -String email
-        -String senha
-        -int antecedenciaMinutos
-        -String provedorLogin
+        -id: Long
+        -nome: String
+        -email: String
+        -senha: String
+        -senhaHash: String
+        -antecedenciaMinutos: int
+        -provedorLogin: String
+        -googleSub: String
     }
 
     class Categoria {
-        -Long id
-        -String nome
+        -id: Long
+        -nome: String
     }
 
     class Compromisso {
-        -Long id
-        -Long usuarioId
-        -Long categoriaId
-        -String titulo
-        -String descricao
-        -LocalDateTime dataHoraInicio
-        -LocalDateTime dataHoraFim
-        -int lembreteAntecedenciaMinutos
-        -StatusCompromisso status
-        +alterar(...)
+        -id: Long
+        -usuarioId: Long
+        -categoriaId: Long
+        -titulo: String
+        -descricao: String
+        -dataHoraInicio: LocalDateTime
+        -dataHoraFim: LocalDateTime
+        -lembreteAntecedenciaMinutos: int
+        -status: StatusCompromisso
+        +alterar(titulo: String, inicio: LocalDateTime, fim: LocalDateTime) void
         +cancelar()
         +concluir()
-        +validar(...)
+        +validar(titulo: String, inicio: LocalDateTime, fim: LocalDateTime) void$
     }
 
     class StatusCompromisso {
@@ -38,41 +42,105 @@ classDiagram
     }
 
     class NotificacaoLembrete {
-        -Long id
-        -Long compromissoId
-        -String titulo
-        -String mensagem
-        -LocalDateTime criadaEm
-        -boolean lida
+        -id: Long
+        -compromissoId: Long
+        -titulo: String
+        -mensagem: String
+        -criadaEm: LocalDateTime
+        -lida: boolean
     }
 
     class UsuarioDAO {
         <<interface>>
+        +buscarUsuarioPorId(usuarioId: Long) Usuario
+        +buscarPorEmail(email: String) Usuario
+        +buscarPorGoogleSub(googleSub: String) Usuario
+        +cadastrarUsuario(usuario: Usuario) Usuario
     }
 
     class CompromissoDAO {
         <<interface>>
+        +inserir(compromisso: Compromisso) Compromisso
+        +listarPorUsuarioId(usuarioId: Long) List~Compromisso~
+        +buscarPorId(id: Long, usuarioId: Long) Compromisso
+        +atualizar(compromisso: Compromisso, usuarioId: Long) void
+        +excluir(id: Long, usuarioId: Long) void
     }
 
     class CategoriaDAO {
         <<interface>>
+        +listarTodas() List~Categoria~
+        +buscarPorId(id: Long) Categoria
     }
 
     class NotificacaoLembreteDAO {
         <<interface>>
+        +gerarLembretesVencidos(agora: LocalDateTime) int
+        +listarPorUsuarioId(usuarioId: Long) List~NotificacaoLembrete~
+        +marcarComoLida(id: Long, usuarioId: Long) void
+        +remover(id: Long, usuarioId: Long) void
     }
 
-    class JDBCUsuarioDAO
-    class JDBCCompromissoDAO
-    class JDBCCategoriaDAO
-    class JDBCNotificacaoLembreteDAO
+    class JDBCUsuarioDAO {
+        -conexaoBanco: ConexaoBanco
+        +JDBCUsuarioDAO(conexaoBanco: ConexaoBanco)
+        +buscarUsuarioPorId(usuarioId: Long) Usuario
+        +buscarPorEmail(email: String) Usuario
+        +buscarPorGoogleSub(googleSub: String) Usuario
+        +cadastrarUsuario(usuario: Usuario) Usuario
+        -mapearUsuario(rs: ResultSet) Usuario
+    }
 
-    Usuario "1" --> "*" Compromisso
-    Categoria "1" --> "*" Compromisso
-    Compromisso "1" --> "0..1" NotificacaoLembrete
-    Compromisso --> StatusCompromisso
+    class JDBCCompromissoDAO {
+        -conexaoBanco: ConexaoBanco
+        +JDBCCompromissoDAO(conexaoBanco: ConexaoBanco)
+        +inserir(compromisso: Compromisso) Compromisso
+        +listarPorUsuarioId(usuarioId: Long) List~Compromisso~
+        +buscarPorId(id: Long, usuarioId: Long) Compromisso
+        +atualizar(compromisso: Compromisso, usuarioId: Long) void
+        +excluir(id: Long, usuarioId: Long) void
+        -mapearCompromisso(rs: ResultSet) Compromisso
+        -converterParaTimestamp(dataHora: LocalDateTime) Timestamp
+        -obterStatus(compromisso: Compromisso) StatusCompromisso
+    }
+
+    class JDBCCategoriaDAO {
+        -conexaoBanco: ConexaoBanco
+        +JDBCCategoriaDAO(conexaoBanco: ConexaoBanco)
+        +listarTodas() List~Categoria~
+        +buscarPorId(id: Long) Categoria
+    }
+
+    class JDBCNotificacaoLembreteDAO {
+        -conexaoBanco: ConexaoBanco
+        +JDBCNotificacaoLembreteDAO(conexaoBanco: ConexaoBanco)
+        +gerarLembretesVencidos(agora: LocalDateTime) int
+        +listarPorUsuarioId(usuarioId: Long) List~NotificacaoLembrete~
+        +marcarComoLida(id: Long, usuarioId: Long) void
+        +remover(id: Long, usuarioId: Long) void
+        -mapearNotificacao(rs: ResultSet) NotificacaoLembrete
+    }
+
+    class ConexaoBanco {
+        +obterConexao() Connection
+    }
+
+    Usuario "1" --> "*" Compromisso : possui
+    Categoria "1" --> "*" Compromisso : classifica
+    Compromisso "1" --> "0..1" NotificacaoLembrete : gera
+    Compromisso --> StatusCompromisso : possui
 
     UsuarioDAO <|.. JDBCUsuarioDAO
     CompromissoDAO <|.. JDBCCompromissoDAO
     CategoriaDAO <|.. JDBCCategoriaDAO
     NotificacaoLembreteDAO <|.. JDBCNotificacaoLembreteDAO
+
+    JDBCUsuarioDAO --> ConexaoBanco : usa
+    JDBCCompromissoDAO --> ConexaoBanco : usa
+    JDBCCategoriaDAO --> ConexaoBanco : usa
+    JDBCNotificacaoLembreteDAO --> ConexaoBanco : usa
+
+    note for UsuarioDAO "As operacoes declaram SQLException."
+    note for CompromissoDAO "As operacoes declaram SQLException."
+    note for CategoriaDAO "As operacoes declaram SQLException."
+    note for NotificacaoLembreteDAO "As operacoes declaram SQLException."

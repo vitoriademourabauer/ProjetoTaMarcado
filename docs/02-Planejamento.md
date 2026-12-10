@@ -5,33 +5,13 @@
 
 ## 1. Objetivo deste documento
 
-Este documento apresenta o que o TáMarcado! faz, como as pessoas usam suas funções e como organizamos o código.
-
-Para prepará-lo, consultamos o código atual e retomamos os materiais de aula sobre planejamento, casos de uso, interfaces, polimorfismo, padrões de projeto, testes e JDBC.
-
-Se algum material antigo não combinar com o que o sistema faz hoje, consideramos o código atual como referência.
+Este documento descreve os requisitos, os fluxos e a arquitetura do TáMarcado!, com base na implementação atual e nos materiais da disciplina.
 
 ## 2. O que o sistema faz
 
-Com o TáMarcado!, o usuário pode:
-
-- crie uma conta;
-- entre no sistema;
-- saia do sistema;
-- crie compromissos;
-- consulte compromissos;
-- edite compromissos;
-- cancele compromissos;
-- marque compromissos como concluídos;
-- exclua compromissos;
-- receba lembretes;
-- consulte feriados nacionais.
-
-Cada pessoa acessa apenas os compromissos ligados à própria sessão.
+O usuário pode criar uma conta, entrar e sair, gerenciar compromissos, consultar lembretes e feriados. Cada pessoa acessa apenas os dados da própria sessão.
 
 ## 3. Funcionalidades (requisitos funcionais)
-
-Os requisitos funcionais (RF) são as ações que o usuário consegue realizar no sistema.
 
 | Código | Recurso |
 |---|---|
@@ -54,8 +34,6 @@ Os requisitos funcionais (RF) são as ações que o usuário consegue realizar n
 
 ## 4. Requisitos de qualidade e tecnologia (requisitos não funcionais)
 
-Já os requisitos não funcionais (RNF) descrevem como o sistema deve ser construído ou se comportar, além das tarefas que oferece.
-
 | Código | Requisito |
 |---|---|
 | RNF01 | Utilizar Java 17 no back-end |
@@ -70,8 +48,6 @@ Já os requisitos não funcionais (RNF) descrevem como o sistema deve ser constr
 | RNF10 | Permitir alteração da porta do servidor |
 
 ## 5. Histórias de usuário
-
-As histórias de usuário contam, de forma curta, o que a pessoa quer fazer e por que isso é útil para ela.
 
 | Código | História | Resultado esperado |
 |---|---|---|
@@ -93,9 +69,7 @@ As histórias de usuário contam, de forma curta, o que a pessoa quer fazer e po
 
 ### 6.1 Quem interage com o sistema?
 
-Na maior parte do tempo, quem interage com o sistema é o **usuário autenticado**.
-
-Também há dois serviços externos: o **Google**, que pode autenticar o usuário, e a **BrasilAPI**, que fornece informações sobre feriados.
+O ator principal é o **usuário autenticado**. O **Google** fornece autenticação opcional, e a **BrasilAPI** informa feriados.
 
 ### 6.2 Visão geral dos casos de uso
 
@@ -109,20 +83,12 @@ Também há dois serviços externos: o **Google**, que pode autenticar o usuári
 
 **Fluxo principal:**
 
-Este é o caminho esperado quando tudo ocorre normalmente:
+1. O usuário abre o formulário; o sistema carrega as categorias.
+2. O usuário informa os dados, e o front-end valida e envia `POST /api/compromissos`.
+3. O controller identifica o usuário; o service valida os dados e aciona repository/DAO para salvar via JDBC.
+4. O sistema confirma o cadastro e atualiza a agenda.
 
-1. O usuário abre a tela de novo compromisso.
-2. O sistema carrega as categorias.
-3. O usuário informa título, descrição, categoria, início, fim e lembrete.
-4. A tela verifica os dados básicos.
-5. O front-end envia os dados para `POST /api/compromissos`.
-6. O controller identifica o usuário pela sessão.
-7. O service valida os dados.
-8. O repository chama o DAO.
-9. O JDBC salva o compromisso no MySQL.
-10. O sistema confirma o cadastro e atualiza a agenda.
-
-**O que pode dar errado ou mudar no fluxo:**
+**Exceções possíveis:**
 
 - a sessão não é válida;
 - o título está vazio;
@@ -140,15 +106,9 @@ Este é o caminho esperado quando tudo ocorre normalmente:
 
 **Fluxo principal:**
 
-Quando a sessão está válida, o fluxo acontece assim:
-
-1. O usuário abre a central de notificações.
-2. O front-end solicita `GET /api/notificacoes`.
-3. O controller identifica o usuário da sessão.
-4. O service solicita as notificações ao repository.
-5. O JDBC consulta os registros no MySQL.
-6. O sistema apresenta a lista ao usuário.
-7. O usuário pode marcar o lembrete como aberto ou removê-lo.
+1. O usuário abre a central, e o front-end solicita `GET /api/notificacoes`.
+2. O controller identifica o usuário; service e repository consultam os dados via DAO/JDBC.
+3. O sistema apresenta a lista; o usuário pode abrir ou remover uma notificação.
 
 ## 7. Diagrama de classes
 
@@ -164,19 +124,13 @@ Quando a sessão está válida, o fluxo acontece assim:
 
 ![Diagrama de estados do compromisso](./images/estados-compromisso.svg)
 
-O compromisso começa como **AGENDADO**. Quando é alterado com dados válidos, passa para **ALTERADO** e pode ser alterado novamente. Um compromisso agendado ou alterado também pode ser cancelado ou concluído.
-
-Pelos métodos do modelo, um compromisso cancelado ou concluído não pode ser alterado, cancelado ou concluído novamente. A exclusão é uma operação separada, disponível em qualquer status; não é um status.
+O compromisso começa **AGENDADO**. Pode ser alterado, cancelado ou concluído; estados **CANCELADO** e **CONCLUIDO** são finais. Excluir é uma operação separada, não um estado.
 
 O [código Mermaid do diagrama](./diagramas/estados-compromisso.mmd) está disponível junto aos demais.
 
-## 9. Como o sistema foi organizado
+## 9. Arquitetura do sistema
 
 ![Diagrama da arquitetura do TáMarcado](./images/arquitetura.svg)
-
-### O que cada parte faz
-
-Cada parte tem uma responsabilidade própria:
 
 - **App:** inicia o servidor e liga os principais componentes.
 - **Controller:** recebe as requisições da interface e prepara as respostas.
@@ -192,22 +146,18 @@ Cada parte tem uma responsabilidade própria:
 
 ### 10.1 Encapsulamento
 
-No encapsulamento, os atributos ficam protegidos dentro da classe. O restante do sistema conversa com eles por meio dos métodos que a classe oferece.
-
-Um exemplo é `Compromisso`: seus métodos `alterar`, `cancelar` e `concluir` controlam as mudanças de estado.
+O encapsulamento protege os atributos e controla seu uso por métodos. Em `Compromisso`, `alterar`, `cancelar` e `concluir` controlam as mudanças de estado.
 
 ### 10.2 Interfaces
 
-Uma interface funciona como um contrato. Ela informa quais operações precisam existir, mas deixa cada classe decidir como implementá-las.
-
-O projeto possui:
+As interfaces definem contratos de persistência implementados pelas classes JDBC:
 
 - `UsuarioDAO`;
 - `CompromissoDAO`;
 - `CategoriaDAO`;
 - `NotificacaoLembreteDAO`.
 
-Esses contratos têm implementações JDBC. Por exemplo:
+Por exemplo:
 
 ```java
 public class JDBCCompromissoDAO implements CompromissoDAO
@@ -215,13 +165,13 @@ public class JDBCCompromissoDAO implements CompromissoDAO
 
 ### 10.3 Herança
 
-Um exemplo de herança no código atual está nesta declaração:
+No código atual, `ApplicationException` herda de `RuntimeException`:
 
 ```java
 public class ApplicationException extends RuntimeException
 ```
 
-Assim, a aplicação tem um tipo de erro próprio baseado em `RuntimeException`. No domínio atual, não há uma hierarquia de classes para usuários ou compromissos.
+No domínio atual, usuários e compromissos não formam hierarquias de herança.
 
 ### 10.4 Polimorfismo
 
@@ -232,7 +182,7 @@ CompromissoDAO compromissoDAO =
         new JDBCCompromissoDAO(conexaoBanco);
 ```
 
-Ao chamar um método por essa variável, o programa executa a operação da implementação JDBC. Como as outras classes dependem do contrato da interface, os detalhes de acesso ao banco ficam separados.
+A chamada pela interface executa a implementação JDBC sem expor seus detalhes aos consumidores.
 
 ### 10.5 Padrões de projeto
 
@@ -240,20 +190,16 @@ Ao chamar um método por essa variável, o programa executa a operação da impl
 |---|---|
 | DAO | Separa contrato e código SQL |
 | Repository | Organiza a comunicação com os DAOs |
-| Service Layer | Concentrar regras e validações |
+| Service Layer | Concentra regras e validações |
 | Gateway | Isolar serviços externos |
 | Controller-Service-Repository | Separar entrada HTTP, regras e persistência |
 | Composition Root | Criar e ligar as dependências no `App` |
 
-Esses padrões não são receitas prontas. São maneiras de organizar o código para que seja mais fácil entendê-lo, testá-lo e fazer mudanças.
+Esses padrões separam responsabilidades e facilitam manutenção e testes.
 
 ## 11. Como os dados circulam: JSON, JDBC e MySQL
 
-Quando a API recebe ou envia informações, o Javalin faz a conversão entre objetos Java e JSON. JSON é um formato comum para a troca de dados entre sistemas.
-
-O JDBC é o recurso usado pelo Java para conversar com o banco. No projeto, `PreparedStatement` prepara os comandos SQL, `Connection` representa a conexão e `ResultSet` permite ler os resultados de uma consulta.
-
-As configurações de acesso são lidas pela classe `ConexaoBanco`:
+O Javalin converte objetos Java e JSON nas requisições e respostas. O JDBC acessa o MySQL: `PreparedStatement` prepara SQL, `Connection` representa a conexão e `ResultSet` lê os resultados. `ConexaoBanco` obtém:
 
 - `DB_URL`;
 - `DB_USER`;
@@ -263,7 +209,7 @@ Esses valores podem ser definidos como variáveis de ambiente ou propriedades do
 
 ## 12. Como os requisitos se ligam ao código
 
-Esta tabela liga cada grupo de funções à história de usuário correspondente e aos principais arquivos que o implementam.
+A tabela relaciona funcionalidades, histórias de usuário e arquivos principais.
 
 | Recurso | Estória | Implementação |
 |---|---|---|

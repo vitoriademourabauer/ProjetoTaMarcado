@@ -3,6 +3,8 @@
 **Versão:** 1.0<br>
 **Disciplina:** Projeto Orientado a Objetos<br>
 **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas<br>
+**Professor:** Carlos Magno Nunes<br>
+**Município:** Paranaguá - PR<br>
 **Data:** 09/12/2026
 
 ## 1. Informações gerais
@@ -12,23 +14,20 @@
 | Nome do projeto | TáMarcado! - Sistema Web de Organização de Compromissos |
 | Solicitante | InnovateCorp / Gestão de Pessoas |
 | Equipe acadêmica | VitalTech Labs |
-| Gerente do projeto | Luce Tanimoto |
-| Analista de requisitos | Vitória Bauer |
-| Arquiteta de software | Melissa Dias |
 | Desenvolvedora | Emilly Crisanto |
 | Testadora / QA | Emylly Januzzi |
+| Arquiteta de software | Melissa Dias |
+| Analista de requisitos | Vitória Bauer |
 | Forma de desenvolvimento | Desenvolvimento ágil com entregas em etapas |
 | Tecnologias principais | Java 17, Javalin, JDBC, MySQL, React 19 e Vite |
 
-## 2. Que problema o projeto procura resolver?
+## 2. Problema
 
-Às vezes, os compromissos acabam divididos entre uma agenda de papel, mensagens e vários aplicativos. Quando isso acontece, fica mais difícil acompanhar os horários e lembrar de atualizar cada informação.
-
-O TáMarcado! foi pensado para reunir esses compromissos em um só lugar. Pela aplicação web, a pessoa pode cadastrar e atualizar seus horários, acompanhar o que está agendado, cancelado ou concluído e receber lembretes.
+Compromissos espalhados entre papel, mensagens e aplicativos são difíceis de acompanhar. O TáMarcado! reúne a agenda em uma aplicação web com cadastro, consulta, atualização e lembretes.
 
 ## 3. O que queremos alcançar
 
-Queremos oferecer uma aplicação web simples de usar, na qual cada pessoa entre na própria conta e possa:
+O objetivo é oferecer uma aplicação web simples, com acesso individual para cada pessoa:
 
 - criar uma conta;
 - entrar e sair do sistema;
@@ -42,7 +41,7 @@ Queremos oferecer uma aplicação web simples de usar, na qual cada pessoa entre
 
 ## 4. O que faz parte do projeto
 
-Nesta versão, o projeto inclui:
+Esta versão inclui:
 
 - cadastro e entrada com e-mail e senha ou com uma conta Google;
 - uma sessão própria para cada usuário;
@@ -57,7 +56,7 @@ Nesta versão, o projeto inclui:
 
 ## 5. O que não será feito nesta versão
 
-Para manter o foco e caber no prazo da disciplina, esta versão não inclui:
+Ficam fora do escopo atual:
 
 - aplicativo para celular;
 - sincronização com Google Calendar ou Outlook;
@@ -68,9 +67,9 @@ Para manter o foco e caber no prazo da disciplina, esta versão não inclui:
 - suporte técnico presencial;
 - publicação em nuvem obrigatória para a disciplina.
 
-Esses itens ficam fora do escopo atual. Assim, a equipe pode se concentrar na organização de compromissos pessoais e concluir a entrega da disciplina dentro do prazo.
+O escopo prioriza a organização de compromissos pessoais dentro do prazo da disciplina.
 
-## 6. Quem participa ou é afetado pelo projeto
+## 6. Partes interessadas
 
 | Parte interessada | Interesse no projeto |
 |---|---|
@@ -83,7 +82,7 @@ Esses itens ficam fora do escopo atual. Assim, a equipe pode se concentrar na or
 
 ## 7. O que consideramos para planejar
 
-Ao planejar o trabalho, partimos de algumas condições:
+O planejamento considera que:
 
 - o usuário possui acesso à internet;
 - o usuário utiliza um navegador compatível;
@@ -94,7 +93,7 @@ Ao planejar o trabalho, partimos de algumas condições:
 
 ## 8. Limites do projeto
 
-Também precisamos levar em conta estes limites durante o desenvolvimento:
+O desenvolvimento também está sujeito a:
 
 - prazo da disciplina;
 - uso das tecnologias já escolhidas;
@@ -108,7 +107,7 @@ Também precisamos levar em conta estes limites durante o desenvolvimento:
 
 ### Funcionalidades
 
-Na prática, o usuário poderá:
+O sistema deve permitir que o usuário:
 
 1. cadastrar-se com e-mail e senha;
 2. cadastrar-se e entrar com uma conta Google;
@@ -125,7 +124,7 @@ Na prática, o usuário poderá:
 
 ### Requisitos de qualidade e segurança
 
-Além das funções, o sistema precisa cuidar de alguns pontos importantes:
+Também deve:
 
 - separar no código a interface, a API, as regras de negócio e o acesso ao banco;
 - usar dados pessoais somente quando forem necessários;
@@ -138,9 +137,9 @@ Além das funções, o sistema precisa cuidar de alguns pontos importantes:
 
 ### Cadastrar um compromisso
 
-O usuário informa o título, a descrição, a categoria, a data e os horários de início e fim. Também escolhe se quer receber um lembrete e com quanto tempo de antecedência.
+O usuário informa título, descrição opcional, categoria, data, horários de início e fim e, se desejar, a antecedência do lembrete.
 
-Antes de guardar o compromisso, o sistema confere se:
+Antes de salvar, o sistema verifica se:
 
 - o título foi informado;
 - a categoria existe;
@@ -150,31 +149,24 @@ Antes de guardar o compromisso, o sistema confere se:
 
 ### Receber e consultar lembretes
 
-Quando chega a hora de avisar sobre um compromisso, o sistema cria uma notificação. Depois, o usuário pode encontrá-la na central, marcá-la como aberta ou removê-la.
+No horário programado, o sistema cria uma notificação que o usuário pode consultar, marcar como aberta ou remover.
 
 ### Consultar feriados nacionais
 
-Quando o usuário escolhe uma data, o sistema pergunta à BrasilAPI se há um feriado nacional. Essa consulta depende de um serviço externo; se ele estiver fora do ar, o restante do cadastro do compromisso ainda pode ser feito.
+Ao escolher uma data, o sistema consulta os feriados nacionais na BrasilAPI. Se o serviço estiver indisponível, o cadastro do compromisso continua disponível.
 
 ## 11. Como vamos avaliar o resultado
 
-Vamos considerar o objetivo alcançado quando:
+O objetivo será considerado alcançado quando:
 
-- o usuário conseguir cadastrar-se e entrar no sistema;
-- o usuário conseguir criar, editar, listar e excluir seus compromissos;
-- o usuário conseguir cancelar ou concluir um compromisso;
-- o sistema impedir informações inválidas;
-- o sistema mostrar notificações do usuário autenticado;
-- o usuário conseguir marcar ou remover uma notificação;
-- a API estiver disponível no Swagger;
-- os diagramas representarem o código implementado;
-- os testes forem executados e registrados;
-- o vídeo demonstrar o funcionamento real;
-- a documentação permitir instalar e usar o sistema.
+- usuários conseguirem entrar e gerenciar compromissos, respeitando validações e estados;
+- cada pessoa acessar e gerenciar apenas suas notificações;
+- API, diagramas, testes e documentação corresponderem ao sistema implementado;
+- o vídeo demonstrar os principais fluxos e a instalação funcionar conforme o manual.
 
 ## 12. Riscos que já identificamos
 
-Já pensamos em alguns imprevistos que podem afetar o trabalho e em como lidar com eles:
+Os principais riscos e respostas são:
 
 | Risco | Como o projeto vai lidar |
 |---|---|
@@ -203,20 +195,19 @@ Já pensamos em alguns imprevistos que podem afetar o trabalho e em como lidar c
 
 ## 14. Aprovação do TAP
 
-O gerente acompanha as entregas e os prazos, a equipe técnica verifica se os documentos representam o sistema e o professor realiza a avaliação acadêmica.
+A equipe acompanha as entregas e os prazos, verifica se os documentos representam o sistema e apresenta o resultado ao professor para avaliação acadêmica.
 
 **Assinaturas:**
 
 - Cliente: ______________________________
-- Gerente do projeto: ___________________
 - Representante técnico: _________________
 - Professor: ______________________________
 
 ## 15. Materiais consultados
 
-Para preparar este TAP, consultamos:
+Este TAP considera:
 
-- a documentação do TáMarcado! feita para a disciplina de Gestão de Projetos;
+- a documentação do TáMarcado!, elaborada para as disciplinas de Gestão de Projetos e Projeto Orientado a Objetos;
 - os materiais de Projeto Orientado a Objetos fornecidos pelo professor;
 - o código atual do repositório TáMarcado;
 - a documentação do MySQL, Javalin, React, Vite e das APIs utilizadas.

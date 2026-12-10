@@ -30,3 +30,13 @@ Para iniciar a aplicação no VS Code, use a configuração **TáMarcado - Backe
 ### Documentação da API
 
 Com o backend em execução, a interface Swagger fica disponível em `http://localhost:8080/swagger` e o documento OpenAPI em `http://localhost:8080/openapi`.
+
+## Documentação acadêmica
+
+O relatório consolidado do projeto, formatado para impressão em A4, está em [`docs/Projeto-TáMarcado-Documentacao-ABNT.pdf`](docs/Projeto-TáMarcado-Documentacao-ABNT.pdf). Ele reúne os documentos de `docs/`, os diagramas UML e o código-fonte Java, SQL, JavaScript, JSX e CSS do projeto e dos testes. Para regenerar o PDF em Windows, com o Microsoft Edge instalado, execute na raiz do repositório:
+
+```powershell
+node docs\gerar-pdf.mjs
+```
+
+O termo de encerramento registra o projeto como concluído e aceito para entrega acadêmica.

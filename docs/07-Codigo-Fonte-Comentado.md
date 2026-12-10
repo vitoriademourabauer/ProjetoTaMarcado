@@ -5,13 +5,11 @@
 
 ## 1. Como usar este material
 
-A ideia deste guia é apresentar algumas partes importantes do TáMarcado! sem exigir que você entenda todo o código de uma vez. Os trechos escolhidos mostram como o sistema foi organizado e explicam decisões que talvez não fiquem claras à primeira vista.
-
-Não comentei cada linha, porque nomes como `listarCompromissos` já dizem o que o método faz. Os comentários aparecem onde ajudam a entender uma regra ou o motivo de uma escolha.
+Este guia destaca trechos que explicam a organização do TáMarcado! e decisões importantes. Os comentários focam regras e escolhas que não ficam claras apenas pelos nomes.
 
 ## 2. Montagem das dependências
 
-O ponto de partida é [`App.java`](../tamarcado-backend/src/main/java/com/tamarcado/App.java). É nele que os principais objetos são criados e ligados: as classes JDBC, que acessam o banco de dados, são associadas às interfaces DAO, que definem as operações de acesso aos dados. Depois, essa estrutura é passada aos repositórios e serviços que a utilizam.
+Em [`App.java`](../tamarcado-backend/src/main/java/com/tamarcado/App.java), as implementações JDBC são associadas às interfaces DAO e ligadas aos repositórios e serviços.
 
 ```java
 // Liga as implementações JDBC aos contratos usados pelos repositórios e serviços.
@@ -22,19 +20,15 @@ NotificacaoLembreteDAO notificacaoDAO =
 CategoriaDAO categoriaDAO = new JDBCCategoriaDAO(conexaoBanco);
 ```
 
-Aqui aparecem alguns conceitos de POO na prática. [`CompromissoDAO.java`](../tamarcado-backend/src/main/java/com/tamarcado/daos/CompromissoDAO.java) define o que o acesso aos compromissos precisa oferecer; [`JDBCCompromissoDAO.java`](../tamarcado-backend/src/main/java/com/tamarcado/daos/JDBCCompromissoDAO.java) implementa essas operações usando MySQL. Como o repositório trabalha com a interface, ele não precisa conhecer os detalhes de cada consulta ao banco.
-
-A declaração `JDBCCompromissoDAO implements CompromissoDAO` mostra essa relação. Mesmo que o objeto criado seja da classe JDBC, outras partes do sistema podem usá-lo pelo tipo mais geral, `CompromissoDAO`. Essa é uma forma de aplicar polimorfismo no projeto.
+[`CompromissoDAO.java`](../tamarcado-backend/src/main/java/com/tamarcado/daos/CompromissoDAO.java) define o contrato, e [`JDBCCompromissoDAO.java`](../tamarcado-backend/src/main/java/com/tamarcado/daos/JDBCCompromissoDAO.java) o implementa. Como os consumidores dependem da interface, não precisam conhecer as consultas SQL; isso também demonstra polimorfismo.
 
 ## 3. Herança e erros da aplicação
 
-O projeto também tem uma exceção própria: [`ApplicationException.java`](../tamarcado-backend/src/main/java/com/tamarcado/errors/ApplicationException.java). Ela estende `RuntimeException` e guarda o tipo de erro que a API usa para escolher a resposta HTTP adequada.
-
-Na declaração `ApplicationException extends RuntimeException`, `extends` indica herança. A classe continua sendo uma exceção Java, mas também carrega o tipo de erro que o projeto precisa para preparar a resposta adequada.
+[`ApplicationException.java`](../tamarcado-backend/src/main/java/com/tamarcado/errors/ApplicationException.java) estende `RuntimeException` e associa erros aos códigos HTTP da API, demonstrando herança.
 
 ## 4. Vínculo entre compromisso e usuário autenticado
 
-Em [`CompromissoService.java`](../tamarcado-backend/src/main/java/com/tamarcado/service/CompromissoService.java), o serviço confere se o usuário da sessão existe antes de salvar o compromisso. O ID associado ao compromisso vem dessa sessão validada, não de um valor enviado no corpo da requisição.
+[`CompromissoService.java`](../tamarcado-backend/src/main/java/com/tamarcado/service/CompromissoService.java) valida o usuário da sessão e usa seu ID como proprietário do compromisso.
 
 ```java
 if (usuarioRepository.buscarPorId(usuarioId) == null) {
@@ -46,11 +40,9 @@ novo.setUsuarioId(usuarioId);
 return compromissoRepository.salvar(novo);
 ```
 
-Assim, quem faz a requisição não consegue escolher outra conta para ser dona do compromisso.
-
 ## 5. Antecedência do lembrete
 
-O serviço também verifica se ainda haverá tempo para enviar o lembrete. Por exemplo, se o compromisso começa em quatro minutos, não faz sentido aceitar um lembrete configurado para cinco minutos antes: esse horário já passou.
+O serviço rejeita lembretes cujo horário já passou; por exemplo, um aviso para cinco minutos antes não é válido se o compromisso começa em quatro minutos.
 
 ```java
 private void validarTempoAntecedencia(
@@ -70,7 +62,7 @@ private void validarTempoAntecedencia(
 
 ## 6. Criação das notificações
 
-O trecho de [`JDBCNotificacaoLembreteDAO.java`](../tamarcado-backend/src/main/java/com/tamarcado/daos/JDBCNotificacaoLembreteDAO.java) mostra como o sistema encontra compromissos que já estão no período do lembrete e ainda não têm uma notificação:
+[`JDBCNotificacaoLembreteDAO.java`](../tamarcado-backend/src/main/java/com/tamarcado/daos/JDBCNotificacaoLembreteDAO.java) localiza compromissos no período do lembrete que ainda não têm notificação:
 
 ```java
 // Evita duplicar lembretes e não cria notificações para compromissos encerrados.
@@ -88,11 +80,11 @@ String sql = "INSERT INTO tamarcado_notificacoes_lembrete "
            + "AND c.data_hora_inicio <= DATE_ADD(?, INTERVAL c.lembrete_antecedencia_minutos MINUTE)";
 ```
 
-O `LEFT JOIN` permite localizar compromissos sem notificação. A consulta também ignora os que foram cancelados ou concluídos. Por fim, uma restrição única na coluna `compromisso_id` reforça a regra de que cada compromisso pode ter, no máximo, uma notificação.
+O `LEFT JOIN` encontra compromissos sem notificação; a consulta ignora estados encerrados, e a restrição única em `compromisso_id` evita duplicatas.
 
 ## 7. Renovação da sessão
 
-Em [`SessaoUsuario.java`](../tamarcado-backend/src/main/java/com/tamarcado/security/SessaoUsuario.java), o sistema procura uma sessão anterior e a encerra, se existir. Depois, guarda na sessão o ID do usuário que acabou de ser autenticado.
+[`SessaoUsuario.java`](../tamarcado-backend/src/main/java/com/tamarcado/security/SessaoUsuario.java) invalida a sessão anterior antes de guardar o ID do usuário autenticado.
 
 ```java
 HttpSession sessaoAnterior = contexto.req().getSession(false);
@@ -105,7 +97,7 @@ contexto.sessionAttribute(ATRIBUTO_USUARIO_ID, usuarioId);
 
 ## 8. Outros arquivos importantes
 
-Se quiser acompanhar outros pontos do fluxo, estes arquivos também ajudam:
+Outros arquivos relevantes:
 
 | Arquivo | O que você encontra |
 |---|---|
@@ -116,6 +108,6 @@ Se quiser acompanhar outros pontos do fluxo, estes arquivos também ajudam:
 | [`CompromissoController.java`](../tamarcado-backend/src/main/java/com/tamarcado/controller/CompromissoController.java) | Recebe os pedidos HTTP sobre compromissos |
 | [`ApplicationException.java`](../tamarcado-backend/src/main/java/com/tamarcado/errors/ApplicationException.java) | Mostra a herança a partir de `RuntimeException` |
 
-## 9. Para anexar ao relatório em PDF
+## 9. Código-fonte no relatório consolidado
 
-Este guia ajuda a explicar alguns trechos, mas não substitui o código-fonte comentado solicitado no trabalho. Na montagem do PDF, você pode usá-lo como introdução e colocar os arquivos Java comentados em um apêndice. Antes de anexar qualquer código, confira se não há arquivos `.env`, senhas, tokens ou dados pessoais.
+O PDF consolidado inclui, em apêndice, os arquivos Java do back-end e dos testes, os scripts SQL de migração e os arquivos JavaScript, JSX e CSS do front-end. Entre eles, [`App.java`](../tamarcado-backend/src/main/java/com/tamarcado/App.java), [`CompromissoDAO.java`](../tamarcado-backend/src/main/java/com/tamarcado/daos/CompromissoDAO.java), [`Compromisso.java`](../tamarcado-backend/src/main/java/com/tamarcado/model/Compromisso.java), [`CompromissoService.java`](../tamarcado-backend/src/main/java/com/tamarcado/service/CompromissoService.java), [`ApplicationException.java`](../tamarcado-backend/src/main/java/com/tamarcado/errors/ApplicationException.java) e [`CompromissoTest.java`](../tamarcado-backend/src/test/java/com/tamarcado/model/CompromissoTest.java) ilustram composição de dependências, interfaces, regras do domínio, herança e testes. Antes de compartilhar a entrega, confira que arquivos `.env`, senhas, tokens ou dados pessoais não foram incluídos.

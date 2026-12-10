@@ -5,7 +5,7 @@
 
 ## 1. Abrir o sistema
 
-Antes de abrir a tela, confira se o back-end e o front-end estão em execução. Depois:
+Com o back-end e o front-end ativos:
 
 1. Abra no navegador o endereço local informado pelo Vite. Na configuração padrão, é `http://localhost:5173`.
 2. A tela de acesso aparece. Se já existir uma sessão válida, o sistema abre a agenda.
@@ -14,88 +14,51 @@ Antes de abrir a tela, confira se o back-end e o front-end estão em execução.
 
 ### Com e-mail e senha
 
-1. Na tela de acesso, selecione **Criar conta**.
-2. Informe nome, e-mail e senha.
-3. Selecione **Criar minha conta**.
-4. Após a confirmação, use o e-mail e a senha para entrar.
+Selecione **Criar conta**, informe nome, e-mail e senha e confirme. Depois, entre com esses dados.
 
 ### Com Google
 
-1. Selecione **Criar conta**.
-2. Escolha **Google**.
-3. Conecte a conta Google.
-4. Conclua o cadastro.
-
-Para usar o Google, quem instalou o sistema precisa configurar o ID de cliente no front-end e no back-end.
+Selecione **Criar conta**, escolha **Google** e conclua o cadastro. O ID de cliente precisa estar configurado no front-end e no back-end.
 
 ## 3. Entrar e sair
 
-Se você usa e-mail e senha:
-
-1. Informe o e-mail e a senha cadastrados.
-2. Selecione **Entrar na minha conta**.
-
-Se preferir o Google:
-
-1. Escolha **Google**.
-2. Selecione a conta cadastrada.
+Entre com e-mail e senha ou selecione **Google** e escolha a conta cadastrada.
 
 Para encerrar a sessão, selecione **Sair** na barra superior. Você voltará à tela de acesso.
 
 ## 4. Criar um compromisso
 
-1. Na página inicial, selecione **Novo compromisso**.
-2. Informe o título.
-3. Se desejar, preencha a descrição.
-4. Escolha uma categoria.
-5. Escolha a data e o horário de início e fim.
-6. Escolha quando deseja receber o lembrete ou selecione **Sem lembrete**.
-7. Selecione **Criar compromisso**.
+Selecione **Novo compromisso**, informe o título e, se quiser, a descrição. Escolha a categoria, a data e os horários; defina o lembrete ou selecione **Sem lembrete** e confirme em **Criar compromisso**.
 
 No campo de lembrete, escolha **Sem lembrete** ou selecione um aviso para 5, 10, 15, 30 ou 60 minutos antes. O início precisa estar no futuro, e o horário de fim deve ser posterior ao início.
 
-Se a data escolhida tiver um feriado nacional e a BrasilAPI estiver disponível, você verá um aviso.
+Se houver feriado nacional na data e a BrasilAPI estiver disponível, o sistema exibirá um aviso.
 
 ## 5. Consultar e alterar compromissos
 
 ### Consultar a agenda
 
-1. Na página inicial, selecione **Ver compromissos**.
-2. Confira a lista, que aparece em ordem de data e horário.
-3. Selecione um compromisso para abrir seus detalhes.
+Selecione **Ver compromissos**. A lista aparece por data e horário; escolha um item para ver os detalhes.
 
 ### Editar
 
-1. Abra os detalhes do compromisso.
-2. Selecione **Editar**.
-3. Altere os campos desejados.
-4. Selecione **Salvar alterações**.
+Nos detalhes, selecione **Editar**, altere os campos e escolha **Salvar alterações**.
 
 O sistema não permite editar compromissos que já foram cancelados ou concluídos.
 
 ### Cancelar ou concluir
 
-1. Abra os detalhes.
-2. Selecione **Cancelar** ou **Concluir**.
-3. Confira o novo estado na tela ou na lista.
+Nos detalhes, selecione **Cancelar** ou **Concluir** e confira o estado atualizado.
 
 Depois de concluir um compromisso, você não poderá cancelá-lo. Da mesma forma, um compromisso cancelado não pode ser concluído.
 
 ### Excluir
 
-1. Abra os detalhes do compromisso.
-2. Selecione **Excluir**.
-3. Confirme a ação na janela exibida.
-
-A exclusão é permanente. No banco preparado pelas migrações do projeto, as notificações ligadas ao compromisso também são removidas automaticamente.
+Nos detalhes, selecione **Excluir** e confirme. A exclusão é permanente; as notificações associadas também são removidas pelo banco.
 
 ## 6. Consultar notificações
 
-1. Selecione **Notificações** na barra superior.
-2. A central lista os lembretes disponíveis.
-3. Selecione um item para abrir o compromisso relacionado.
-4. Use **Marcar como aberta** para atualizar o estado.
-5. Use **Remover** para retirar a notificação da central.
+Na barra superior, selecione **Notificações**. Abra um lembrete para ver o compromisso relacionado; use **Marcar como aberta** ou **Remover** para gerenciá-lo.
 
 O servidor procura novos lembretes a cada 15 segundos, aproximadamente, e a tela atualiza a lista nesse mesmo intervalo.
 
@@ -103,9 +66,7 @@ Se quiser receber avisos do navegador, permita as notificações quando aparecer
 
 ## 7. Informações sobre feriados
 
-Quando você escolhe a data de início, o sistema consulta a BrasilAPI e mostra os feriados nacionais encontrados para aquele dia.
-
-Essa consulta depende de um serviço externo. Se ele estiver indisponível, o feriado pode não aparecer, mas você ainda poderá continuar o cadastro.
+Ao escolher a data de início, o sistema consulta a BrasilAPI. Se o serviço estiver indisponível, o feriado pode não aparecer, mas o cadastro continua.
 
 ## 8. Estados dos compromissos
 
@@ -130,4 +91,4 @@ Essa consulta depende de um serviço externo. Se ele estiver indisponível, o fe
 
 ## 10. Uso responsável dos dados
 
-Use apenas a sua conta ou uma conta que você tenha autorização para acessar. Não compartilhe senhas nem outros dados de acesso. Os compromissos ficam associados à conta conectada.
+Use apenas contas autorizadas e não compartilhe credenciais. Os compromissos ficam associados à conta conectada.
