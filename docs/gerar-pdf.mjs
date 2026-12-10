@@ -192,10 +192,17 @@ function renderMarkdown(markdown, documentIndex, headingEntries, figureCounter) 
   return output.join('\n');
 }
 
-function createTableOfContents(entries) {
+function createTableOfContents(entries, pageNumbers = null) {
   return entries
     .filter(entry => entry.level <= 3 && entry.toc !== false)
-    .map(entry => `<li class="toc-level-${entry.level}"><a href="#${entry.id}">${escapeHtml(entry.title)}</a></li>`)
+    .map(entry => {
+      const pageNumber = pageNumbers?.get(entry.id);
+      if (pageNumbers && pageNumber === undefined) {
+        throw new Error(`Não foi possível localizar a página do item "${entry.title}" no PDF.`);
+      }
+      const pageLabel = pageNumbers ? escapeHtml(String(pageNumber)) : '000';
+      return `<li class="toc-level-${entry.level}"><a class="toc-entry" href="#${entry.id}"><span class="toc-title">${escapeHtml(entry.title)}</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">${pageLabel}</span></a></li>`;
+    })
     .join('\n');
 }
 
@@ -208,7 +215,7 @@ function findEdge() {
   return candidates.find(candidate => existsSync(candidate));
 }
 
-function buildHtml() {
+function buildHtml(pageNumbers = null) {
   const headings = [];
   const figureCounter = { value: 0 };
   const documents = documentFiles.map((file, index) => {
@@ -244,7 +251,7 @@ function buildHtml() {
   }).join('\n');
 
   headings.push({ id: 'apendice-video-slides', level: 1, title: 'Apêndice — Apresentação e vídeo demonstrativo' });
-  const toc = createTableOfContents(headings);
+  const toc = createTableOfContents(headings, pageNumbers);
   const documentsHtml = documents.join('\n');
   const html = `<!doctype html>
 <html lang="pt-BR">
@@ -262,13 +269,13 @@ function buildHtml() {
       }
     }
     @page cover {
-      @bottom-right { content: none; }
+      @top-right { content: none; }
     }
     @page titlepage {
-      @bottom-right { content: none; }
+      @top-right { content: none; }
     }
     @page contents {
-      @bottom-right { content: none; }
+      @top-right { content: none; }
     }
     * { box-sizing: border-box; }
     html { color: #111; font-family: "Times New Roman", Times, serif; font-size: 12pt; }
@@ -292,6 +299,10 @@ function buildHtml() {
     .contents h1 { margin: 0 0 1cm; text-align: center; font-size: 14pt; text-transform: uppercase; }
     .contents ul { list-style: none; margin: 0; padding: 0; }
     .contents li { margin: 0.12cm 0; }
+    .toc-entry { display: flex; align-items: baseline; gap: 0.12cm; }
+    .toc-title { flex: 0 1 auto; }
+    .toc-leader { flex: 1 1 auto; min-width: 0.2cm; border-bottom: 0.5pt dotted #777; }
+    .toc-page { min-width: 3ch; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .toc-level-2 { padding-left: 0.8cm; }
     .toc-level-3 { padding-left: 1.6cm; font-size: 11pt; }
     .document { page-break-before: always; }
@@ -366,15 +377,7 @@ function buildHtml() {
   return html;
 }
 
-function generatePdf() {
-  const html = buildHtml();
-  writeFileSync(htmlPath, html, 'utf8');
-
-  const edge = findEdge();
-  if (!edge) {
-    throw new Error('Microsoft Edge não foi localizado. Defina EDGE_PATH com o caminho de msedge.exe.');
-  }
-
+function printPdf(edge) {
   const temporaryProfile = mkdtempSync(join(tmpdir(), 'tamarcado-pdf-'));
   try {
     const result = spawnSync(edge, [
@@ -404,9 +407,96 @@ function generatePdf() {
   } finally {
     rmSync(temporaryProfile, { recursive: true, force: true });
   }
+}
 
-  console.log(`PDF gerado: ${pdfPath}`);
-  console.log(`HTML-fonte gerado: ${htmlPath}`);
+function getPdfPageNumbers() {
+  const pdf = readFileSync(pdfPath).toString('latin1');
+  const catalogMatch = pdf.match(/(\d+)\s+0\s+obj\s*<<\/Type\s*\/Catalog/);
+  if (!catalogMatch) {
+    throw new Error('Não foi possível localizar o catálogo do PDF para montar o sumário.');
+  }
+
+  function getObjectBody(objectId) {
+    const objectPattern = new RegExp(`(?:^|\\n)${objectId}\\s+0\\s+obj(?:\\r?\\n|\\s)`);
+    const match = objectPattern.exec(pdf);
+    if (!match) {
+      throw new Error(`Não foi possível localizar o objeto PDF ${objectId}.`);
+    }
+
+    const bodyStart = match.index + match[0].length;
+    const bodyEnd = pdf.indexOf('endobj', bodyStart);
+    if (bodyEnd < 0) {
+      throw new Error(`O objeto PDF ${objectId} está incompleto.`);
+    }
+    return pdf.slice(bodyStart, bodyEnd);
+  }
+
+  const catalog = getObjectBody(Number(catalogMatch[1]));
+  const pagesRootMatch = catalog.match(/\/Pages\s+(\d+)\s+0\s+R/);
+  const destinationsMatch = catalog.match(/\/Dests\s+(\d+)\s+0\s+R/);
+  if (!pagesRootMatch || !destinationsMatch) {
+    throw new Error('O PDF não contém a árvore de páginas ou os destinos do sumário.');
+  }
+
+  const pageObjectIds = [];
+  function collectPages(objectId) {
+    const body = getObjectBody(objectId);
+    if (/\/Type\s*\/Page\b/.test(body)) {
+      pageObjectIds.push(objectId);
+      return;
+    }
+
+    const kidsMatch = body.match(/\/Kids\s*\[([^\]]*)\]/);
+    if (!kidsMatch) {
+      throw new Error(`Não foi possível ler as páginas filhas do objeto PDF ${objectId}.`);
+    }
+    for (const match of kidsMatch[1].matchAll(/(\d+)\s+0\s+R/g)) {
+      collectPages(Number(match[1]));
+    }
+  }
+
+  collectPages(Number(pagesRootMatch[1]));
+  const pageNumbersByObject = new Map(pageObjectIds.map((objectId, index) => [objectId, index + 1]));
+  const destinations = getObjectBody(Number(destinationsMatch[1]));
+  const pageNumbers = new Map();
+  for (const match of destinations.matchAll(/\/([A-Za-z][A-Za-z0-9_-]*)\s+\[\s*(\d+)\s+0\s+R/g)) {
+    const pageNumber = pageNumbersByObject.get(Number(match[2]));
+    if (pageNumber !== undefined) {
+      pageNumbers.set(match[1], pageNumber);
+    }
+  }
+  if (pageNumbers.size === 0) {
+    throw new Error('O PDF não contém destinos de seção para preencher o sumário.');
+  }
+  return pageNumbers;
+}
+
+function haveSamePageNumbers(first, second) {
+  return first.size === second.size
+    && Array.from(first).every(([id, page]) => second.get(id) === page);
+}
+
+function generatePdf() {
+  const edge = findEdge();
+  if (!edge) {
+    throw new Error('Microsoft Edge não foi localizado. Defina EDGE_PATH com o caminho de msedge.exe.');
+  }
+
+  let pageNumbers = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    writeFileSync(htmlPath, buildHtml(pageNumbers), 'utf8');
+    printPdf(edge);
+
+    const renderedPageNumbers = getPdfPageNumbers();
+    if (pageNumbers && haveSamePageNumbers(pageNumbers, renderedPageNumbers)) {
+      console.log(`PDF gerado: ${pdfPath}`);
+      console.log(`HTML-fonte gerado: ${htmlPath}`);
+      return;
+    }
+    pageNumbers = renderedPageNumbers;
+  }
+
+  throw new Error('A paginação do sumário não estabilizou após três gerações do PDF.');
 }
 
 mkdirSync(docsDirectory, { recursive: true });

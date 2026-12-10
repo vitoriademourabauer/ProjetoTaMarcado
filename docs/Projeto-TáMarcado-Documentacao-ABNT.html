@@ -14,13 +14,13 @@
       }
     }
     @page cover {
-      @bottom-right { content: none; }
+      @top-right { content: none; }
     }
     @page titlepage {
-      @bottom-right { content: none; }
+      @top-right { content: none; }
     }
     @page contents {
-      @bottom-right { content: none; }
+      @top-right { content: none; }
     }
     * { box-sizing: border-box; }
     html { color: #111; font-family: "Times New Roman", Times, serif; font-size: 12pt; }
@@ -44,6 +44,10 @@
     .contents h1 { margin: 0 0 1cm; text-align: center; font-size: 14pt; text-transform: uppercase; }
     .contents ul { list-style: none; margin: 0; padding: 0; }
     .contents li { margin: 0.12cm 0; }
+    .toc-entry { display: flex; align-items: baseline; gap: 0.12cm; }
+    .toc-title { flex: 0 1 auto; }
+    .toc-leader { flex: 1 1 auto; min-width: 0.2cm; border-bottom: 0.5pt dotted #777; }
+    .toc-page { min-width: 3ch; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .toc-level-2 { padding-left: 0.8cm; }
     .toc-level-3 { padding-left: 1.6cm; font-size: 11pt; }
     .document { page-break-before: always; }
@@ -94,136 +98,136 @@
   </section>
   <nav class="contents" aria-label="Sumário">
     <h1>Sumário</h1>
-    <ul><li class="toc-level-1"><a href="#doc-1-termo-de-abertura-do-projeto-tamarcado">Termo de Abertura do Projeto - TáMarcado!</a></li>
-<li class="toc-level-2"><a href="#doc-1-1-informacoes-gerais">1. Informações gerais</a></li>
-<li class="toc-level-2"><a href="#doc-1-2-problema">2. Problema</a></li>
-<li class="toc-level-2"><a href="#doc-1-3-o-que-queremos-alcancar">3. O que queremos alcançar</a></li>
-<li class="toc-level-2"><a href="#doc-1-4-o-que-faz-parte-do-projeto">4. O que faz parte do projeto</a></li>
-<li class="toc-level-2"><a href="#doc-1-5-o-que-nao-sera-feito-nesta-versao">5. O que não será feito nesta versão</a></li>
-<li class="toc-level-2"><a href="#doc-1-6-partes-interessadas">6. Partes interessadas</a></li>
-<li class="toc-level-2"><a href="#doc-1-7-o-que-consideramos-para-planejar">7. O que consideramos para planejar</a></li>
-<li class="toc-level-2"><a href="#doc-1-8-limites-do-projeto">8. Limites do projeto</a></li>
-<li class="toc-level-2"><a href="#doc-1-9-o-que-o-sistema-precisa-fazer">9. O que o sistema precisa fazer</a></li>
-<li class="toc-level-3"><a href="#doc-1-funcionalidades">Funcionalidades</a></li>
-<li class="toc-level-3"><a href="#doc-1-requisitos-de-qualidade-e-seguranca">Requisitos de qualidade e segurança</a></li>
-<li class="toc-level-2"><a href="#doc-1-10-como-funcionam-as-principais-tarefas">10. Como funcionam as principais tarefas</a></li>
-<li class="toc-level-3"><a href="#doc-1-cadastrar-um-compromisso">Cadastrar um compromisso</a></li>
-<li class="toc-level-3"><a href="#doc-1-receber-e-consultar-lembretes">Receber e consultar lembretes</a></li>
-<li class="toc-level-3"><a href="#doc-1-consultar-feriados-nacionais">Consultar feriados nacionais</a></li>
-<li class="toc-level-2"><a href="#doc-1-11-como-vamos-avaliar-o-resultado">11. Como vamos avaliar o resultado</a></li>
-<li class="toc-level-2"><a href="#doc-1-12-riscos-que-ja-identificamos">12. Riscos que já identificamos</a></li>
-<li class="toc-level-2"><a href="#doc-1-13-principais-entregas">13. Principais entregas</a></li>
-<li class="toc-level-2"><a href="#doc-1-14-aprovacao-do-tap">14. Aprovação do TAP</a></li>
-<li class="toc-level-2"><a href="#doc-1-15-materiais-consultados">15. Materiais consultados</a></li>
-<li class="toc-level-1"><a href="#doc-2-documento-de-planejamento-tamarcado">Documento de Planejamento - TáMarcado!</a></li>
-<li class="toc-level-2"><a href="#doc-2-1-objetivo-deste-documento">1. Objetivo deste documento</a></li>
-<li class="toc-level-2"><a href="#doc-2-2-o-que-o-sistema-faz">2. O que o sistema faz</a></li>
-<li class="toc-level-2"><a href="#doc-2-3-funcionalidades-requisitos-funcionais">3. Funcionalidades (requisitos funcionais)</a></li>
-<li class="toc-level-2"><a href="#doc-2-4-requisitos-de-qualidade-e-tecnologia-requisitos-nao-funcionais">4. Requisitos de qualidade e tecnologia (requisitos não funcionais)</a></li>
-<li class="toc-level-2"><a href="#doc-2-5-historias-de-usuario">5. Histórias de usuário</a></li>
-<li class="toc-level-2"><a href="#doc-2-6-casos-de-uso">6. Casos de uso</a></li>
-<li class="toc-level-3"><a href="#doc-2-6-1-quem-interage-com-o-sistema">6.1 Quem interage com o sistema?</a></li>
-<li class="toc-level-3"><a href="#doc-2-6-2-visao-geral-dos-casos-de-uso">6.2 Visão geral dos casos de uso</a></li>
-<li class="toc-level-3"><a href="#doc-2-6-3-caso-de-uso-criar-compromisso">6.3 Caso de uso: criar compromisso</a></li>
-<li class="toc-level-3"><a href="#doc-2-6-4-caso-de-uso-consultar-lembrete">6.4 Caso de uso: consultar lembrete</a></li>
-<li class="toc-level-2"><a href="#doc-2-7-diagrama-de-classes">7. Diagrama de classes</a></li>
-<li class="toc-level-2"><a href="#doc-2-8-diagramas-de-sequencia-e-de-estados">8. Diagramas de sequência e de estados</a></li>
-<li class="toc-level-3"><a href="#doc-2-cadastro-de-compromisso">Cadastro de compromisso</a></li>
-<li class="toc-level-3"><a href="#doc-2-estados-do-compromisso">Estados do compromisso</a></li>
-<li class="toc-level-2"><a href="#doc-2-9-arquitetura-do-sistema">9. Arquitetura do sistema</a></li>
-<li class="toc-level-2"><a href="#doc-2-10-conceitos-de-programacao-orientada-a-objetos-usados">10. Conceitos de programação orientada a objetos usados</a></li>
-<li class="toc-level-3"><a href="#doc-2-10-1-encapsulamento">10.1 Encapsulamento</a></li>
-<li class="toc-level-3"><a href="#doc-2-10-2-interfaces">10.2 Interfaces</a></li>
-<li class="toc-level-3"><a href="#doc-2-10-3-heranca">10.3 Herança</a></li>
-<li class="toc-level-3"><a href="#doc-2-10-4-polimorfismo">10.4 Polimorfismo</a></li>
-<li class="toc-level-3"><a href="#doc-2-10-5-padroes-de-projeto">10.5 Padrões de projeto</a></li>
-<li class="toc-level-2"><a href="#doc-2-11-como-os-dados-circulam-json-jdbc-e-mysql">11. Como os dados circulam: JSON, JDBC e MySQL</a></li>
-<li class="toc-level-2"><a href="#doc-2-12-como-os-requisitos-se-ligam-ao-codigo">12. Como os requisitos se ligam ao código</a></li>
-<li class="toc-level-1"><a href="#doc-3-planejamento-e-relatorio-de-testes-tamarcado">Planejamento e Relatório de Testes - TáMarcado!</a></li>
-<li class="toc-level-2"><a href="#doc-3-1-objetivo">1. Objetivo</a></li>
-<li class="toc-level-2"><a href="#doc-3-2-ambiente-de-teste">2. Ambiente de teste</a></li>
-<li class="toc-level-2"><a href="#doc-3-3-tipos-de-teste">3. Tipos de teste</a></li>
-<li class="toc-level-2"><a href="#doc-3-4-casos-de-teste-automatizados">4. Casos de teste automatizados</a></li>
-<li class="toc-level-3"><a href="#doc-3-4-1-modelo-compromisso">4.1 Modelo `Compromisso`</a></li>
-<li class="toc-level-3"><a href="#doc-3-4-2-servico-de-compromissos">4.2 Serviço de compromissos</a></li>
-<li class="toc-level-3"><a href="#doc-3-4-3-rotas-http">4.3 Rotas HTTP</a></li>
-<li class="toc-level-3"><a href="#doc-3-4-4-openapi-e-swagger">4.4 OpenAPI e Swagger</a></li>
-<li class="toc-level-3"><a href="#doc-3-4-5-cliente-http-do-front-end">4.5 Cliente HTTP do front-end</a></li>
-<li class="toc-level-3"><a href="#doc-3-4-6-indisponibilidade-da-brasilapi">4.6 Indisponibilidade da BrasilAPI</a></li>
-<li class="toc-level-2"><a href="#doc-3-5-como-executar-os-testes-automatizados">5. Como executar os testes automatizados</a></li>
-<li class="toc-level-3"><a href="#doc-3-testes-do-back-end">Testes do back-end</a></li>
-<li class="toc-level-3"><a href="#doc-3-build-do-front-end">Build do front-end</a></li>
-<li class="toc-level-3"><a href="#doc-3-testes-do-front-end">Testes do front-end</a></li>
-<li class="toc-level-3"><a href="#doc-3-lint-do-front-end">Lint do front-end</a></li>
-<li class="toc-level-2"><a href="#doc-3-6-relatorio-dos-resultados">6. Relatório dos resultados</a></li>
-<li class="toc-level-3"><a href="#doc-3-back-end">Back-end</a></li>
-<li class="toc-level-3"><a href="#doc-3-front-end">Front-end</a></li>
-<li class="toc-level-3"><a href="#doc-3-migracoes-em-mysql">Migrações em MySQL</a></li>
-<li class="toc-level-3"><a href="#doc-3-integracao-da-aplicacao-com-mysql">Integração da aplicação com MySQL</a></li>
-<li class="toc-level-3"><a href="#doc-3-casos-adicionais-da-api">Casos adicionais da API</a></li>
-<li class="toc-level-2"><a href="#doc-3-7-acoes-corretivas-e-pendencias">7. Ações corretivas e pendências</a></li>
-<li class="toc-level-2"><a href="#doc-3-8-roteiro-de-testes-manuais">8. Roteiro de testes manuais</a></li>
-<li class="toc-level-2"><a href="#doc-3-9-conclusao">9. Conclusão</a></li>
-<li class="toc-level-1"><a href="#doc-4-dicionario-de-dados-tamarcado">Dicionário de Dados - TáMarcado!</a></li>
-<li class="toc-level-2"><a href="#doc-4-1-como-ler-este-documento">1. Como ler este documento</a></li>
-<li class="toc-level-2"><a href="#doc-4-2-tabela-tamarcado-usuarios">2. Tabela `tamarcado_usuarios`</a></li>
-<li class="toc-level-3"><a href="#doc-4-como-protegemos-alguns-dados">Como protegemos alguns dados</a></li>
-<li class="toc-level-2"><a href="#doc-4-3-tabela-tamarcado-categorias">3. Tabela `tamarcado_categorias`</a></li>
-<li class="toc-level-2"><a href="#doc-4-4-tabela-tamarcado-compromissos">4. Tabela `tamarcado_compromissos`</a></li>
-<li class="toc-level-2"><a href="#doc-4-5-tabela-tamarcado-notificacoes-lembrete">5. Tabela `tamarcado_notificacoes_lembrete`</a></li>
-<li class="toc-level-3"><a href="#doc-4-como-a-tabela-se-relaciona-com-as-outras">Como a tabela se relaciona com as outras</a></li>
-<li class="toc-level-2"><a href="#doc-4-6-como-as-tabelas-se-conectam">6. Como as tabelas se conectam</a></li>
-<li class="toc-level-2"><a href="#doc-4-7-conferencia-final">7. Conferência final</a></li>
-<li class="toc-level-1"><a href="#doc-5-manual-de-instalacao-e-integracao-tamarcado">Manual de Instalação e Integração - TáMarcado!</a></li>
-<li class="toc-level-2"><a href="#doc-5-1-o-que-voce-precisa-ter-instalado">1. O que você precisa ter instalado</a></li>
-<li class="toc-level-2"><a href="#doc-5-2-primeiro-prepare-o-banco-de-dados">2. Primeiro, prepare o banco de dados</a></li>
-<li class="toc-level-2"><a href="#doc-5-3-configurar-o-back-end">3. Configurar o back-end</a></li>
-<li class="toc-level-2"><a href="#doc-5-4-configurar-o-front-end">4. Configurar o front-end</a></li>
-<li class="toc-level-2"><a href="#doc-5-5-instalar-as-dependencias">5. Instalar as dependências</a></li>
-<li class="toc-level-2"><a href="#doc-5-6-iniciar-o-sistema">6. Iniciar o sistema</a></li>
-<li class="toc-level-3"><a href="#doc-5-opcao-recomendada-iniciar-o-back-end-pelo-vs-code">Opção recomendada: iniciar o back-end pelo VS Code</a></li>
-<li class="toc-level-3"><a href="#doc-5-iniciar-o-back-end-pelo-terminal">Iniciar o back-end pelo terminal</a></li>
-<li class="toc-level-3"><a href="#doc-5-iniciar-o-front-end">Iniciar o front-end</a></li>
-<li class="toc-level-2"><a href="#doc-5-7-verificar-a-integracao">7. Verificar a integração</a></li>
-<li class="toc-level-2"><a href="#doc-5-8-comandos-para-consultar-depois">8. Comandos para consultar depois</a></li>
-<li class="toc-level-2"><a href="#doc-5-9-problemas-comuns">9. Problemas comuns</a></li>
-<li class="toc-level-2"><a href="#doc-5-10-cuidados-com-credenciais-e-dados">10. Cuidados com credenciais e dados</a></li>
-<li class="toc-level-1"><a href="#doc-6-manual-de-operacao-tamarcado">Manual de Operação - TáMarcado!</a></li>
-<li class="toc-level-2"><a href="#doc-6-1-abrir-o-sistema">1. Abrir o sistema</a></li>
-<li class="toc-level-2"><a href="#doc-6-2-criar-uma-conta">2. Criar uma conta</a></li>
-<li class="toc-level-3"><a href="#doc-6-com-e-mail-e-senha">Com e-mail e senha</a></li>
-<li class="toc-level-3"><a href="#doc-6-com-google">Com Google</a></li>
-<li class="toc-level-2"><a href="#doc-6-3-entrar-e-sair">3. Entrar e sair</a></li>
-<li class="toc-level-2"><a href="#doc-6-4-criar-um-compromisso">4. Criar um compromisso</a></li>
-<li class="toc-level-2"><a href="#doc-6-5-consultar-e-alterar-compromissos">5. Consultar e alterar compromissos</a></li>
-<li class="toc-level-3"><a href="#doc-6-consultar-a-agenda">Consultar a agenda</a></li>
-<li class="toc-level-3"><a href="#doc-6-editar">Editar</a></li>
-<li class="toc-level-3"><a href="#doc-6-cancelar-ou-concluir">Cancelar ou concluir</a></li>
-<li class="toc-level-3"><a href="#doc-6-excluir">Excluir</a></li>
-<li class="toc-level-2"><a href="#doc-6-6-consultar-notificacoes">6. Consultar notificações</a></li>
-<li class="toc-level-2"><a href="#doc-6-7-informacoes-sobre-feriados">7. Informações sobre feriados</a></li>
-<li class="toc-level-2"><a href="#doc-6-8-estados-dos-compromissos">8. Estados dos compromissos</a></li>
-<li class="toc-level-2"><a href="#doc-6-9-mensagens-e-problemas-comuns">9. Mensagens e problemas comuns</a></li>
-<li class="toc-level-2"><a href="#doc-6-10-uso-responsavel-dos-dados">10. Uso responsável dos dados</a></li>
-<li class="toc-level-1"><a href="#doc-7-codigo-fonte-comentado-tamarcado">Código-Fonte Comentado - TáMarcado!</a></li>
-<li class="toc-level-2"><a href="#doc-7-1-como-usar-este-material">1. Como usar este material</a></li>
-<li class="toc-level-2"><a href="#doc-7-2-montagem-das-dependencias">2. Montagem das dependências</a></li>
-<li class="toc-level-2"><a href="#doc-7-3-heranca-e-erros-da-aplicacao">3. Herança e erros da aplicação</a></li>
-<li class="toc-level-2"><a href="#doc-7-4-vinculo-entre-compromisso-e-usuario-autenticado">4. Vínculo entre compromisso e usuário autenticado</a></li>
-<li class="toc-level-2"><a href="#doc-7-5-antecedencia-do-lembrete">5. Antecedência do lembrete</a></li>
-<li class="toc-level-2"><a href="#doc-7-6-criacao-das-notificacoes">6. Criação das notificações</a></li>
-<li class="toc-level-2"><a href="#doc-7-7-renovacao-da-sessao">7. Renovação da sessão</a></li>
-<li class="toc-level-2"><a href="#doc-7-8-outros-arquivos-importantes">8. Outros arquivos importantes</a></li>
-<li class="toc-level-2"><a href="#doc-7-9-codigo-fonte-no-relatorio-consolidado">9. Código-fonte no relatório consolidado</a></li>
-<li class="toc-level-1"><a href="#doc-8-termo-de-encerramento-do-projeto-tamarcado">Termo de Encerramento do Projeto - TáMarcado!</a></li>
-<li class="toc-level-2"><a href="#doc-8-1-identificacao">1. Identificação</a></li>
-<li class="toc-level-2"><a href="#doc-8-2-objetivo-do-termo">2. Objetivo do termo</a></li>
-<li class="toc-level-2"><a href="#doc-8-3-resumo-do-produto">3. Resumo do produto</a></li>
-<li class="toc-level-2"><a href="#doc-8-4-entregas">4. Entregas</a></li>
-<li class="toc-level-2"><a href="#doc-8-5-validacoes-e-ressalvas">5. Validações e ressalvas</a></li>
-<li class="toc-level-2"><a href="#doc-8-6-declaracao-de-encerramento-e-aceite">6. Declaração de encerramento e aceite</a></li>
-<li class="toc-level-2"><a href="#doc-8-7-observacoes-finais">7. Observações finais</a></li>
-<li class="toc-level-1"><a href="#apendice-video-slides">Apêndice — Apresentação e vídeo demonstrativo</a></li></ul>
+    <ul><li class="toc-level-1"><a class="toc-entry" href="#doc-1-termo-de-abertura-do-projeto-tamarcado"><span class="toc-title">Termo de Abertura do Projeto - TáMarcado!</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">7</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-1-informacoes-gerais"><span class="toc-title">1. Informações gerais</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">7</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-2-problema"><span class="toc-title">2. Problema</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">7</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-3-o-que-queremos-alcancar"><span class="toc-title">3. O que queremos alcançar</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">7</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-4-o-que-faz-parte-do-projeto"><span class="toc-title">4. O que faz parte do projeto</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">8</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-5-o-que-nao-sera-feito-nesta-versao"><span class="toc-title">5. O que não será feito nesta versão</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">8</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-6-partes-interessadas"><span class="toc-title">6. Partes interessadas</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">8</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-7-o-que-consideramos-para-planejar"><span class="toc-title">7. O que consideramos para planejar</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">9</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-8-limites-do-projeto"><span class="toc-title">8. Limites do projeto</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">9</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-9-o-que-o-sistema-precisa-fazer"><span class="toc-title">9. O que o sistema precisa fazer</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">9</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-1-funcionalidades"><span class="toc-title">Funcionalidades</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">9</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-1-requisitos-de-qualidade-e-seguranca"><span class="toc-title">Requisitos de qualidade e segurança</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">10</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-10-como-funcionam-as-principais-tarefas"><span class="toc-title">10. Como funcionam as principais tarefas</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">10</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-1-cadastrar-um-compromisso"><span class="toc-title">Cadastrar um compromisso</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">10</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-1-receber-e-consultar-lembretes"><span class="toc-title">Receber e consultar lembretes</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">10</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-1-consultar-feriados-nacionais"><span class="toc-title">Consultar feriados nacionais</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">11</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-11-como-vamos-avaliar-o-resultado"><span class="toc-title">11. Como vamos avaliar o resultado</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">11</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-12-riscos-que-ja-identificamos"><span class="toc-title">12. Riscos que já identificamos</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">11</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-13-principais-entregas"><span class="toc-title">13. Principais entregas</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">11</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-14-aprovacao-do-tap"><span class="toc-title">14. Aprovação do TAP</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">12</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-1-15-materiais-consultados"><span class="toc-title">15. Materiais consultados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">12</span></a></li>
+<li class="toc-level-1"><a class="toc-entry" href="#doc-2-documento-de-planejamento-tamarcado"><span class="toc-title">Documento de Planejamento - TáMarcado!</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">13</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-1-objetivo-deste-documento"><span class="toc-title">1. Objetivo deste documento</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">13</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-2-o-que-o-sistema-faz"><span class="toc-title">2. O que o sistema faz</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">13</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-3-funcionalidades-requisitos-funcionais"><span class="toc-title">3. Funcionalidades (requisitos funcionais)</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">13</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-4-requisitos-de-qualidade-e-tecnologia-requisitos-nao-funcionais"><span class="toc-title">4. Requisitos de qualidade e tecnologia (requisitos não funcionais)</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">13</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-5-historias-de-usuario"><span class="toc-title">5. Histórias de usuário</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">14</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-6-casos-de-uso"><span class="toc-title">6. Casos de uso</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">14</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-6-1-quem-interage-com-o-sistema"><span class="toc-title">6.1 Quem interage com o sistema?</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">14</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-6-2-visao-geral-dos-casos-de-uso"><span class="toc-title">6.2 Visão geral dos casos de uso</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">15</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-6-3-caso-de-uso-criar-compromisso"><span class="toc-title">6.3 Caso de uso: criar compromisso</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">16</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-6-4-caso-de-uso-consultar-lembrete"><span class="toc-title">6.4 Caso de uso: consultar lembrete</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">16</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-7-diagrama-de-classes"><span class="toc-title">7. Diagrama de classes</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">17</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-8-diagramas-de-sequencia-e-de-estados"><span class="toc-title">8. Diagramas de sequência e de estados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">18</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-cadastro-de-compromisso"><span class="toc-title">Cadastro de compromisso</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">18</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-estados-do-compromisso"><span class="toc-title">Estados do compromisso</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">18</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-9-arquitetura-do-sistema"><span class="toc-title">9. Arquitetura do sistema</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">19</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-10-conceitos-de-programacao-orientada-a-objetos-usados"><span class="toc-title">10. Conceitos de programação orientada a objetos usados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">19</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-10-1-encapsulamento"><span class="toc-title">10.1 Encapsulamento</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">19</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-10-2-interfaces"><span class="toc-title">10.2 Interfaces</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">19</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-10-3-heranca"><span class="toc-title">10.3 Herança</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">19</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-10-4-polimorfismo"><span class="toc-title">10.4 Polimorfismo</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">20</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-2-10-5-padroes-de-projeto"><span class="toc-title">10.5 Padrões de projeto</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">20</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-11-como-os-dados-circulam-json-jdbc-e-mysql"><span class="toc-title">11. Como os dados circulam: JSON, JDBC e MySQL</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">20</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-2-12-como-os-requisitos-se-ligam-ao-codigo"><span class="toc-title">12. Como os requisitos se ligam ao código</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">21</span></a></li>
+<li class="toc-level-1"><a class="toc-entry" href="#doc-3-planejamento-e-relatorio-de-testes-tamarcado"><span class="toc-title">Planejamento e Relatório de Testes - TáMarcado!</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">22</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-1-objetivo"><span class="toc-title">1. Objetivo</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">22</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-2-ambiente-de-teste"><span class="toc-title">2. Ambiente de teste</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">22</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-3-tipos-de-teste"><span class="toc-title">3. Tipos de teste</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">22</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-4-casos-de-teste-automatizados"><span class="toc-title">4. Casos de teste automatizados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">23</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-4-1-modelo-compromisso"><span class="toc-title">4.1 Modelo `Compromisso`</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">23</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-4-2-servico-de-compromissos"><span class="toc-title">4.2 Serviço de compromissos</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">23</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-4-3-rotas-http"><span class="toc-title">4.3 Rotas HTTP</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">23</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-4-4-openapi-e-swagger"><span class="toc-title">4.4 OpenAPI e Swagger</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">24</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-4-5-cliente-http-do-front-end"><span class="toc-title">4.5 Cliente HTTP do front-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">24</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-4-6-indisponibilidade-da-brasilapi"><span class="toc-title">4.6 Indisponibilidade da BrasilAPI</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">24</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-5-como-executar-os-testes-automatizados"><span class="toc-title">5. Como executar os testes automatizados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">24</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-testes-do-back-end"><span class="toc-title">Testes do back-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">24</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-build-do-front-end"><span class="toc-title">Build do front-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">24</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-testes-do-front-end"><span class="toc-title">Testes do front-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">25</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-lint-do-front-end"><span class="toc-title">Lint do front-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">25</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-6-relatorio-dos-resultados"><span class="toc-title">6. Relatório dos resultados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">25</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-back-end"><span class="toc-title">Back-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">25</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-front-end"><span class="toc-title">Front-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">25</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-migracoes-em-mysql"><span class="toc-title">Migrações em MySQL</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">25</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-integracao-da-aplicacao-com-mysql"><span class="toc-title">Integração da aplicação com MySQL</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">25</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-3-casos-adicionais-da-api"><span class="toc-title">Casos adicionais da API</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">26</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-7-acoes-corretivas-e-pendencias"><span class="toc-title">7. Ações corretivas e pendências</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">26</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-8-roteiro-de-testes-manuais"><span class="toc-title">8. Roteiro de testes manuais</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">27</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-3-9-conclusao"><span class="toc-title">9. Conclusão</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">28</span></a></li>
+<li class="toc-level-1"><a class="toc-entry" href="#doc-4-dicionario-de-dados-tamarcado"><span class="toc-title">Dicionário de Dados - TáMarcado!</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">29</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-4-1-como-ler-este-documento"><span class="toc-title">1. Como ler este documento</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">29</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-4-2-tabela-tamarcado-usuarios"><span class="toc-title">2. Tabela `tamarcado_usuarios`</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">29</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-4-como-protegemos-alguns-dados"><span class="toc-title">Como protegemos alguns dados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">29</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-4-3-tabela-tamarcado-categorias"><span class="toc-title">3. Tabela `tamarcado_categorias`</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">30</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-4-4-tabela-tamarcado-compromissos"><span class="toc-title">4. Tabela `tamarcado_compromissos`</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">30</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-4-5-tabela-tamarcado-notificacoes-lembrete"><span class="toc-title">5. Tabela `tamarcado_notificacoes_lembrete`</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">31</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-4-como-a-tabela-se-relaciona-com-as-outras"><span class="toc-title">Como a tabela se relaciona com as outras</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">31</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-4-6-como-as-tabelas-se-conectam"><span class="toc-title">6. Como as tabelas se conectam</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">32</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-4-7-conferencia-final"><span class="toc-title">7. Conferência final</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">32</span></a></li>
+<li class="toc-level-1"><a class="toc-entry" href="#doc-5-manual-de-instalacao-e-integracao-tamarcado"><span class="toc-title">Manual de Instalação e Integração - TáMarcado!</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">33</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-1-o-que-voce-precisa-ter-instalado"><span class="toc-title">1. O que você precisa ter instalado</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">33</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-2-primeiro-prepare-o-banco-de-dados"><span class="toc-title">2. Primeiro, prepare o banco de dados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">33</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-3-configurar-o-back-end"><span class="toc-title">3. Configurar o back-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">34</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-4-configurar-o-front-end"><span class="toc-title">4. Configurar o front-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">34</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-5-instalar-as-dependencias"><span class="toc-title">5. Instalar as dependências</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">34</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-6-iniciar-o-sistema"><span class="toc-title">6. Iniciar o sistema</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">35</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-5-opcao-recomendada-iniciar-o-back-end-pelo-vs-code"><span class="toc-title">Opção recomendada: iniciar o back-end pelo VS Code</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">35</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-5-iniciar-o-back-end-pelo-terminal"><span class="toc-title">Iniciar o back-end pelo terminal</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">35</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-5-iniciar-o-front-end"><span class="toc-title">Iniciar o front-end</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">35</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-7-verificar-a-integracao"><span class="toc-title">7. Verificar a integração</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">35</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-8-comandos-para-consultar-depois"><span class="toc-title">8. Comandos para consultar depois</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">35</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-9-problemas-comuns"><span class="toc-title">9. Problemas comuns</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">35</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-5-10-cuidados-com-credenciais-e-dados"><span class="toc-title">10. Cuidados com credenciais e dados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">36</span></a></li>
+<li class="toc-level-1"><a class="toc-entry" href="#doc-6-manual-de-operacao-tamarcado"><span class="toc-title">Manual de Operação - TáMarcado!</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">37</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-1-abrir-o-sistema"><span class="toc-title">1. Abrir o sistema</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">37</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-2-criar-uma-conta"><span class="toc-title">2. Criar uma conta</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">37</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-6-com-e-mail-e-senha"><span class="toc-title">Com e-mail e senha</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">37</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-6-com-google"><span class="toc-title">Com Google</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">37</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-3-entrar-e-sair"><span class="toc-title">3. Entrar e sair</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">37</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-4-criar-um-compromisso"><span class="toc-title">4. Criar um compromisso</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">37</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-5-consultar-e-alterar-compromissos"><span class="toc-title">5. Consultar e alterar compromissos</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">38</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-6-consultar-a-agenda"><span class="toc-title">Consultar a agenda</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">38</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-6-editar"><span class="toc-title">Editar</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">38</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-6-cancelar-ou-concluir"><span class="toc-title">Cancelar ou concluir</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">38</span></a></li>
+<li class="toc-level-3"><a class="toc-entry" href="#doc-6-excluir"><span class="toc-title">Excluir</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">38</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-6-consultar-notificacoes"><span class="toc-title">6. Consultar notificações</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">38</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-7-informacoes-sobre-feriados"><span class="toc-title">7. Informações sobre feriados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">38</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-8-estados-dos-compromissos"><span class="toc-title">8. Estados dos compromissos</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">38</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-9-mensagens-e-problemas-comuns"><span class="toc-title">9. Mensagens e problemas comuns</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">39</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-6-10-uso-responsavel-dos-dados"><span class="toc-title">10. Uso responsável dos dados</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">39</span></a></li>
+<li class="toc-level-1"><a class="toc-entry" href="#doc-7-codigo-fonte-comentado-tamarcado"><span class="toc-title">Código-Fonte Comentado - TáMarcado!</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">40</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-1-como-usar-este-material"><span class="toc-title">1. Como usar este material</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">40</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-2-montagem-das-dependencias"><span class="toc-title">2. Montagem das dependências</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">40</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-3-heranca-e-erros-da-aplicacao"><span class="toc-title">3. Herança e erros da aplicação</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">40</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-4-vinculo-entre-compromisso-e-usuario-autenticado"><span class="toc-title">4. Vínculo entre compromisso e usuário autenticado</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">40</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-5-antecedencia-do-lembrete"><span class="toc-title">5. Antecedência do lembrete</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">41</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-6-criacao-das-notificacoes"><span class="toc-title">6. Criação das notificações</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">41</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-7-renovacao-da-sessao"><span class="toc-title">7. Renovação da sessão</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">41</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-8-outros-arquivos-importantes"><span class="toc-title">8. Outros arquivos importantes</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">42</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-7-9-codigo-fonte-no-relatorio-consolidado"><span class="toc-title">9. Código-fonte no relatório consolidado</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">42</span></a></li>
+<li class="toc-level-1"><a class="toc-entry" href="#doc-8-termo-de-encerramento-do-projeto-tamarcado"><span class="toc-title">Termo de Encerramento do Projeto - TáMarcado!</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">43</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-8-1-identificacao"><span class="toc-title">1. Identificação</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">43</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-8-2-objetivo-do-termo"><span class="toc-title">2. Objetivo do termo</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">43</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-8-3-resumo-do-produto"><span class="toc-title">3. Resumo do produto</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">43</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-8-4-entregas"><span class="toc-title">4. Entregas</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">43</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-8-5-validacoes-e-ressalvas"><span class="toc-title">5. Validações e ressalvas</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">44</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-8-6-declaracao-de-encerramento-e-aceite"><span class="toc-title">6. Declaração de encerramento e aceite</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">44</span></a></li>
+<li class="toc-level-2"><a class="toc-entry" href="#doc-8-7-observacoes-finais"><span class="toc-title">7. Observações finais</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">44</span></a></li>
+<li class="toc-level-1"><a class="toc-entry" href="#apendice-video-slides"><span class="toc-title">Apêndice — Apresentação e vídeo demonstrativo</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-page">172</span></a></li></ul>
   </nav>
   <main>
     <article class="document"><h1 id="doc-1-termo-de-abertura-do-projeto-tamarcado">Termo de Abertura do Projeto - TáMarcado!</h1>
