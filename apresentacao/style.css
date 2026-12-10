@@ -171,6 +171,106 @@ dialog::backdrop { background: #000c; }
 .diagram-view { flex: 1; min-height: 0; overflow: hidden; border-radius: 8px; background: white; }
 .diagram-view img { display: block; width: 100%; height: 100%; object-fit: contain; }
 [hidden] { display: none !important; }
+body.light-mode {
+  color-scheme: light;
+  color: #1d2b3d;
+  background: #f4f7fb;
+  --muted: #596a7e;
+  --blue: #1769c2;
+  --line: #d3deeb;
+}
+body.light-mode .slide { background: radial-gradient(circle at 90% 6%, #e0edff 0, transparent 34%), #f4f7fb; }
+body.light-mode .controls { background: #f4f7fbf5; border-top-color: #d3deeb; }
+body.light-mode .calendar,
+body.light-mode .quote-card,
+body.light-mode .card,
+body.light-mode .layer,
+body.light-mode .diagram-card,
+body.light-mode .steps > div,
+body.light-mode .concepts article,
+body.light-mode .concept-details details,
+body.light-mode .fixes details,
+body.light-mode .state-actions,
+body.light-mode .requirements div,
+body.light-mode .limits article,
+body.light-mode .controls button,
+body.light-mode .dialog-head button,
+body.light-mode dialog { color: #1d2b3d; background: #fff; }
+body.light-mode .layer.prominent,
+body.light-mode .state-current,
+body.light-mode .metric { background: #e3f0ff; border-color: #b8d2f0; }
+body.light-mode .calendar-alert,
+body.light-mode .creation-rules div,
+body.light-mode .callout { background: #eaf3ff; }
+body.light-mode .ribbon { color: #304158; background: #e8eef6; }
+body.light-mode .calendar { border-color: #cad7e6; box-shadow: 0 25px 60px #253c5820; }
+body.light-mode .calendar-head,
+body.light-mode .calendar-item small,
+body.light-mode .lead,
+body.light-mode .card p,
+body.light-mode .concepts p,
+body.light-mode .stories small,
+body.light-mode .layer small,
+body.light-mode .architecture-extra,
+body.light-mode .steps span,
+body.light-mode .creation-rules span,
+body.light-mode .callout span,
+body.light-mode .concept-details details > p,
+body.light-mode .concept-details details > small,
+body.light-mode .state-actions button,
+body.light-mode #state-message,
+body.light-mode .fixes details > div,
+body.light-mode .requirements span,
+body.light-mode .limits p,
+body.light-mode .metric small,
+body.light-mode .end-row span,
+body.light-mode .controls button,
+body.light-mode .controls kbd,
+body.light-mode #counter,
+body.light-mode dialog { color: #405166; }
+body.light-mode .eyebrow,
+body.light-mode .feature-list > div span,
+body.light-mode .layer span,
+body.light-mode .steps b,
+body.light-mode .creation-rules strong,
+body.light-mode .concepts article > span,
+body.light-mode .concept-details summary span,
+body.light-mode .fixes summary small,
+body.light-mode .requirements b,
+body.light-mode .limits article span { color: #255b91; }
+body.light-mode .quote-mark,
+body.light-mode .arrow,
+body.light-mode .ribbon b,
+body.light-mode .diagram-card b,
+body.light-mode .metric > strong,
+body.light-mode .requirements a,
+body.light-mode .architecture-extra strong,
+body.light-mode .architecture-extra a { color: #1769c2; }
+body.light-mode .calendar-item { border-top-color: #d7e1ed; }
+body.light-mode .calendar-item i { background: #5b9be0; }
+body.light-mode .calendar-head strong { color: #fff; }
+body.light-mode .calendar-alert { color: #255b91; }
+body.light-mode .card-icon,
+body.light-mode .tag,
+body.light-mode .diagram-card span,
+body.light-mode .fixes summary span { color: #255b91; background: #e2efff; }
+body.light-mode .diagram-card:hover { border-color: #6ea6e2; background: #f0f6ff; }
+body.light-mode .concept-details pre { color: #d9eaff; background: #20344d; }
+body.light-mode .state-current span,
+body.light-mode .state-current strong,
+body.light-mode .state-current small,
+body.light-mode .metric > strong span,
+body.light-mode .requirements a:hover,
+body.light-mode .end-row span { color: #294766; }
+body.light-mode .state-actions button { border-color: #b8cce2; background: #edf4fc; }
+body.light-mode .state-actions button:hover,
+body.light-mode .controls button:hover,
+body.light-mode .dialog-head button:hover { background: #e3edf8; }
+body.light-mode .requirements a:hover { color: #123b68; }
+body.light-mode .end-row span { border-color: #b8cce2; }
+body.light-mode .progress { background: #dce5ef; }
+body.light-mode .test-list span { color: #16805d; }
+body.light-mode #video-status { color: #a52c36; }
 @media (max-width: 1050px) {
   .diagram-grid { grid-template-columns: repeat(2, 1fr); }
 }
