@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TáMarcado! — Apresentação de POO</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="slides.js" defer></script>
+</head>
+<body>
+  <main class="deck" aria-label="Apresentação do projeto TáMarcado">
+    <section class="slide cover">
+      <div>
+        <p class="brand"><span class="brand-icon" aria-hidden="true">✓</span> tá<span>marcado!</span></p>
+        <p class="eyebrow">Projeto Orientado a Objetos</p>
+        <h1>Um jeito simples de <em>organizar o dia.</em></h1>
+        <p class="lead">Compromissos, lembretes e feriados em um só lugar.</p>
+        <p class="team">VitalTech Labs<br><span>Luce Tanimoto · Vitória Bauer · Melissa Dias<br>Emilly Crisanto · Emylly Januzzi</span></p>
+      </div>
+      <div class="calendar">
+        <div class="calendar-head"><span>MINHA AGENDA</span><strong>✓</strong></div>
+        <div class="calendar-month">Seus próximos<br>compromissos</div>
+        <div class="calendar-item"><i></i><div><b>Organizar a semana</b><small>Planejamento · 09:00</small></div><span>✓</span></div>
+        <div class="calendar-item"><i></i><div><b>Tempo para você</b><small>Pessoal · 14:30</small></div><span>↗</span></div>
+        <div class="calendar-alert">◷ &nbsp; Lembretes no momento certo</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">01 / O problema</p>
+      <h2>Quando tudo fica espalhado,<br><em>é fácil esquecer.</em></h2>
+      <div class="two-col problem">
+        <div class="quote-card">
+          <div class="quote-content">
+            <p class="quote-text">
+              <span class="quote-mark quote-opening" aria-hidden="true">“</span>
+              Onde mesmo eu anotei<br>
+              aquele compromisso? <span class="quote-mark quote-closing" aria-hidden="true">”</span>
+            </p>
+            <small class="quote-subtext">Mensagens, papel, aplicativos... cada informação em um lugar.</small>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div><span>01</span><p><strong>Reunir</strong> os compromissos em uma agenda.</p></div>
+          <div><span>02</span><p><strong>Acompanhar</strong> horários e mudanças.</p></div>
+          <div><span>03</span><p><strong>Lembrar</strong> do que está chegando.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">02 / O que a pessoa usuária faz</p>
+      <h2>Da entrada ao lembrete.</h2>
+      <p class="subtitle">Um fluxo simples, com cada agenda ligada à sua conta.</p>
+      <div class="cards three">
+        <article class="card"><div class="card-icon">01</div><h3>Entrar</h3><p>Cria uma conta e acessa com e-mail e senha ou Google.</p><span class="tag">CONTA</span></article>
+        <article class="card"><div class="card-icon">02</div><h3>Organizar</h3><p>Cria, consulta, edita, cancela, conclui ou exclui compromissos.</p><span class="tag">AGENDA</span></article>
+        <article class="card"><div class="card-icon">03</div><h3>Acompanhar</h3><p>Consulta notificações e verifica feriados nacionais.</p><span class="tag">LEMBRETES</span></article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">03 / Arquitetura</p>
+      <h2>Quem faz o quê?</h2>
+      <p class="subtitle">Cada parte tem uma responsabilidade na jornada dos dados.</p>
+      <div class="architecture">
+        <div class="layer"><span>INTERFACE</span><strong>React + Vite</strong><small>telas e interação</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="layer prominent"><span>BACK-END</span><strong>Java + Javalin</strong><small>API e regras de negócio</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="layer"><span>ARMAZENAMENTO</span><strong>JDBC + MySQL</strong><small>persistência dos dados</small></div>
+      </div>
+      <div class="ribbon"><span>Controller</span><b>→</b><span>Service</span><b>→</b><span>Repository</span><b>→</b><span>DAO / JDBC</span></div>
+      <div class="architecture-extra">
+        <p>Integrações externas: <strong>Google Identity</strong> e <strong>BrasilAPI</strong>.</p>
+        <p><strong>Swagger:</strong> documentação interativa da API. <a href="http://localhost:8080/swagger" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">04 / Planejamento com UML</p>
+      <h2>Do planejamento ao código.</h2>
+      <p class="subtitle">O TAP registra objetivos e escopo; os diagramas mostram o sistema. Clique para ampliar.</p>
+      <div class="diagram-grid">
+        <button class="diagram-card" data-diagram="../docs/images/casos-de-uso.svg" data-title="Diagrama de casos de uso"><span>01</span><strong>Casos de uso</strong><small>Quem interage e o que pode fazer</small><b>Ampliar ↗</b></button>
+        <button class="diagram-card" data-diagram="../docs/images/classes.svg" data-title="Diagrama de classes"><span>02</span><strong>Classes</strong><small>Objetos e suas relações</small><b>Ampliar ↗</b></button>
+        <button class="diagram-card" data-diagram="../docs/images/sequencia-criar-compromisso.svg" data-title="Diagrama de sequência"><span>03</span><strong>Sequência</strong><small>O caminho de um cadastro</small><b>Ampliar ↗</b></button>
+        <button class="diagram-card" data-diagram="../docs/images/arquitetura.svg" data-title="Diagrama de arquitetura"><span>04</span><strong>Arquitetura</strong><small>Como as partes se conectam</small><b>Ampliar ↗</b></button>
+        <button class="diagram-card" data-diagram="../docs/images/estados-compromisso.svg" data-title="Diagrama de estados do compromisso"><span>05</span><strong>Estados</strong><small>As mudanças do compromisso</small><b>Ampliar ↗</b></button>
+        <button class="diagram-card" data-diagram="images/cronograma-tamarcado.png" data-title="Cronograma fornecido do projeto"><span>06</span><strong>Cronograma</strong><small>Etapas registradas no planejamento</small><b>Ampliar ↗</b></button>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">05 / Histórias de usuário</p>
+      <h2>O que a pessoa precisa fazer?</h2>
+      <p class="subtitle">Histórias curtas ajudam a ligar o planejamento ao uso do sistema.</p>
+      <div class="cards three stories">
+        <article class="card"><span class="tag">HU04</span><h3>Criar</h3><p>“Como usuário, quero criar um compromisso.”</p><small>Resultado: ele aparece na agenda.</small></article>
+        <article class="card"><span class="tag">HU06 / HU07</span><h3>Atualizar</h3><p>“Quero cancelar ou concluir um compromisso.”</p><small>Resultado: o status é atualizado.</small></article>
+        <article class="card"><span class="tag">HU11</span><h3>Acompanhar</h3><p>“Quero consultar minhas notificações.”</p><small>Resultado: vejo as minhas notificações.</small></article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">06 / Uma história na prática</p>
+      <h2>Como nasce um compromisso?</h2>
+      <p class="subtitle">“Quero criar um compromisso para acompanhar meu dia.”</p>
+      <div class="steps steps-compact">
+        <div><b>1</b><strong>Pessoa</strong><span>Preenche o formulário.</span></div>
+        <div><b>2</b><strong>API</strong><span>Identifica a sessão.</span></div>
+        <div><b>3</b><strong>Service</strong><span>Valida dados e regras.</span></div>
+        <div><b>4</b><strong>JDBC</strong><span>Salva no MySQL.</span></div>
+      </div>
+      <div class="creation-rules">
+        <div><strong>Dados</strong><span>Título preenchido e categoria válida.</span></div>
+        <div><strong>Horários</strong><span>Início no futuro e fim depois do início.</span></div>
+        <div><strong>Lembrete</strong><span>Se escolhido, o horário do aviso ainda precisa estar no futuro.</span></div>
+        <div><strong>Feriado nacional</strong><span>Há aviso quando a BrasilAPI encontra um feriado na data.</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">07 / Orientação a objetos</p>
+      <h2>Conceito, código e exemplo.</h2>
+      <p class="subtitle">Clique para ver onde cada ideia aparece no projeto.</p>
+      <div class="concept-details">
+        <details><summary>Interface <span>O contrato ↗</span></summary><p>Define quais operações de acesso aos compromissos precisam existir.</p><pre><code>public interface CompromissoDAO {
+    Compromisso inserir(Compromisso compromisso)
+        throws SQLException;
+}</code></pre><small>Trecho de <code>CompromissoDAO</code>; a interface também declara consulta, atualização e exclusão.</small></details>
+        <details><summary>Polimorfismo <span>Contrato + implementação ↗</span></summary><p>O tipo da variável é a interface; o objeto criado usa JDBC.</p><pre><code>CompromissoDAO compromissoDAO =
+    new JDBCCompromissoDAO(conexaoBanco);</code></pre><small>Trecho de <code>App</code>; a implementação realiza as operações no MySQL.</small></details>
+        <details><summary>Encapsulamento <span>Dados e regras ↗</span></summary><p>O modelo usa atributos privados e reúne verificações em métodos.</p><pre><code>private StatusCompromisso status
+    = StatusCompromisso.AGENDADO;</code></pre><small><code>cancelar()</code> e <code>concluir()</code> verificam o estado. A classe também possui setters.</small></details>
+        <details><summary>Herança <span>Um tipo de erro próprio ↗</span></summary><p>A exceção da aplicação estende uma exceção do Java.</p><pre><code>public class ApplicationException
+    extends RuntimeException {</code></pre><small>O domínio não tem hierarquia de herança entre usuários ou compromissos.</small></details>
+      </div>
+      <p class="footnote">Organização e padrões usados: DAO, Repository, Service Layer e Gateway.</p>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">08 / Regras de negócio</p>
+      <h2>Como muda um compromisso?</h2>
+      <p class="subtitle">Experimente as operações e observe as regras do modelo.</p>
+      <div class="state-demo">
+        <div class="state-current"><span>STATUS ATUAL</span><strong id="state-value">AGENDADO</strong><small>Exemplo ilustrativo</small></div>
+        <div class="state-actions"><p>Escolha uma ação:</p><div><button data-state-action="alterar">Alterar</button><button data-state-action="cancelar">Cancelar</button><button data-state-action="concluir">Concluir</button><button id="reset-state">Recomeçar</button></div><p id="state-message" aria-live="polite">Alterar, cancelar ou concluir muda o status.</p></div>
+      </div>
+      <p class="footnote">Simulação local: não chama a API nem altera dados. A exclusão é uma ação separada, não um status.</p>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">09 / Testes e resultados</p>
+      <h2>Como conferimos?</h2>
+      <div class="test-layout">
+        <div class="metric"><strong>14<span> + </span>2</strong><p>testes automatizados aprovados</p><small>back-end &nbsp; + &nbsp; front-end</small></div>
+        <div class="test-list">
+          <div><span>✓</span><p><strong>Regras e rotas</strong> com testes automatizados.</p></div>
+          <div><span>✓</span><p><strong>Fluxos e banco</strong> exercitados com MySQL local.</p></div>
+          <div><span>✓</span><p><strong>Contas separadas</strong> verificadas pela API.</p></div>
+          <div><span>✓</span><p><strong>BrasilAPI indisponível</strong> simulada no back-end.</p></div>
+        </div>
+      </div>
+      <p class="footnote">Execução registrada em 09/12/2026 · aviso visual de falha ainda pendente.</p>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">10 / Problemas e correções</p>
+      <h2>O que encontramos no caminho?</h2>
+      <p class="subtitle">Clique em cada cartão para conhecer a correção.</p>
+      <div class="fixes">
+        <details><summary><span>01</span><strong>Falha na consulta de feriados</strong><small>O serviço externo não respondeu. O que a API fazia? ↗</small></summary><div><p><b>Antes:</b> a falha podia virar uma lista vazia.</p><p><b>Correção:</b> a API informa o erro; um teste simula a indisponibilidade e espera HTTP 500.</p><p><b>Limite:</b> o aviso visual ainda precisa ser verificado.</p></div></details>
+        <details><summary><span>02</span><strong>Estado do formulário no React</strong><small>O lint apontou atualizações síncronas em efeitos. ↗</small></summary><div><p><b>Correção:</b> feriados e erro passaram a ser associados à data consultada, sem atualizar estado diretamente no efeito.</p><p><b>Resultado:</b> lint, build e testes do front-end passaram após o ajuste.</p></div></details>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="eyebrow">11 / Exigências da disciplina</p>
+      <h2>Como construímos o projeto?</h2>
+      <p class="subtitle">Clique nos itens para abrir os documentos no GitHub.</p>
+      <div class="requirements">
+        <div><b>Planejamos</b><span><a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/01-TAP.md" target="_blank" rel="noopener noreferrer">TAP</a>, <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/02-Planejamento.md" target="_blank" rel="noopener noreferrer">histórias de usuário</a>, <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/02-Planejamento.md" target="_blank" rel="noopener noreferrer">diagramas UML</a> e <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/02-Planejamento.md" target="_blank" rel="noopener noreferrer">arquitetura</a>.</span></div>
+        <div><b>Implementamos</b><span><a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/07-Codigo-Fonte-Comentado.md" target="_blank" rel="noopener noreferrer">DAO</a>, <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/02-Planejamento.md" target="_blank" rel="noopener noreferrer">Repository</a>, <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/07-Codigo-Fonte-Comentado.md" target="_blank" rel="noopener noreferrer">interfaces</a>, <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/07-Codigo-Fonte-Comentado.md" target="_blank" rel="noopener noreferrer">herança</a> e <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/07-Codigo-Fonte-Comentado.md" target="_blank" rel="noopener noreferrer">polimorfismo</a>.</span></div>
+        <div><b>Testamos</b><span><a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/03-Testes.md" target="_blank" rel="noopener noreferrer">Rotinas, resultados e ações corretivas</a> no relatório.</span></div>
+        <div><b>Documentamos</b><span><a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/07-Codigo-Fonte-Comentado.md" target="_blank" rel="noopener noreferrer">Código comentado</a>, <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/04-Dicionario-de-Dados.md" target="_blank" rel="noopener noreferrer">dicionário de dados</a>, manuais de <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/05-Manual-de-Instalacao.md" target="_blank" rel="noopener noreferrer">instalação e integração</a> e <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/06-Manual-de-Operacao.md" target="_blank" rel="noopener noreferrer">operação</a>; <a href="https://github.com/vitoriademourabauer/ProjetoTaMarcado/blob/main/docs/08-Termo-de-Encerramento-Rascunho.md" target="_blank" rel="noopener noreferrer">encerramento em rascunho</a>.</span></div>
+      </div>
+    </section>
+
+    <section class="slide end">
+      <p class="eyebrow">12 / Limites e próximos passos</p>
+      <h2>O que temos hoje e<br><em>o que pode vir depois.</em></h2>
+      <div class="limits">
+        <article><span>HOJE</span><h3>Agenda web local</h3><p>Fluxos testados com MySQL Docker; consulta de feriados depende da BrasilAPI.</p></article>
+        <article><span>FORA DO ESCOPO ATUAL</span><h3>Possíveis evoluções</h3><p>Sincronização com outros calendários e recuperação de senha.</p></article>
+      </div>
+      <div class="end-row"><span>A seguir: demonstração</span></div>
+      <p class="footnote">Base: código, documentação do TáMarcado! e materiais da disciplina.</p>
+    </section>
+
+    <section class="slide video-slide">
+      <video id="demo-video" src="video-tamarcado.mp4" controls preload="metadata" playsinline aria-label="Vídeo demonstrativo do TáMarcado!">Seu navegador não suporta a reprodução deste vídeo.</video>
+      <p id="video-status" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="diagram-dialog" aria-label="Diagrama ampliado">
+    <div class="dialog-head"><strong id="diagram-title"></strong><button id="close-diagram">Fechar ✕</button></div>
+    <div class="diagram-view"><img id="diagram-image" alt=""></div>
+  </dialog>
+  <footer class="controls">
+    <span class="footer-brand">tá<span>marcado!</span></span>
+    <div class="controls-actions"><button id="prev" aria-label="Slide anterior">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Próximo slide">→</button><button id="fullscreen">Tela cheia <kbd>F</kbd></button></div>
+    <div class="progress"><div id="progress-bar"></div></div>
+  </footer>
+  <noscript>Ative o JavaScript para navegar pela apresentação.</noscript>
+</body>
+</html>

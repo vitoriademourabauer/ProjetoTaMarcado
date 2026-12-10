@@ -1,0 +1,23 @@
+flowchart LR
+    Browser[Navegador]
+    React[React 19 / Vite]
+    Javalin[API Javalin]
+    Controller[Controllers]
+    Service[Services]
+    Repository[Repositories]
+    DAO[Interfaces DAO]
+    JDBC[Implementações JDBC]
+    MySQL[(MySQL)]
+    Google[Google Identity]
+    BrasilAPI[BrasilAPI]
+
+    Browser --> React
+    React -->|HTTP com JSON| Javalin
+    Javalin --> Controller
+    Controller --> Service
+    Service --> Repository
+    Repository --> DAO
+    DAO --> JDBC
+    JDBC --> MySQL
+    Javalin --> Google
+    Javalin --> BrasilAPI

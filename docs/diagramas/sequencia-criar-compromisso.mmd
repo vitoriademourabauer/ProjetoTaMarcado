@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor Usuario
+    participant React as Front-end React
+    participant Controller as CompromissoController
+    participant Service as CompromissoService
+    participant Repository as CompromissoRepository
+    participant DAO as CompromissoDAO / JDBC
+    participant BD as MySQL
+
+    Usuario->>React: Informar dados do compromisso
+    React->>React: Validar o formulário
+    React->>Controller: POST /api/compromissos
+    Controller->>Controller: Ler usuarioId da sessão
+    Controller->>Service: criar(usuarioId, compromisso)
+    Service->>Service: Validar categoria, período e lembrete
+    Service->>Repository: salvar(compromisso)
+    Repository->>DAO: inserir(compromisso)
+    DAO->>BD: INSERT tamarcado_compromissos
+    BD-->>DAO: Confirmar inclusão
+    DAO-->>Repository: Retornar compromisso
+    Repository-->>Service: Retornar compromisso
+    Service-->>Controller: Retornar compromisso criado
+    Controller-->>React: HTTP 201 e dados em JSON
+    React-->>Usuario: Mostrar sucesso e atualizar lista

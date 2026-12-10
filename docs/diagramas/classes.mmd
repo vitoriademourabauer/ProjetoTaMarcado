@@ -1,0 +1,78 @@
+classDiagram
+    class Usuario {
+        -Long id
+        -String nome
+        -String email
+        -String senha
+        -int antecedenciaMinutos
+        -String provedorLogin
+    }
+
+    class Categoria {
+        -Long id
+        -String nome
+    }
+
+    class Compromisso {
+        -Long id
+        -Long usuarioId
+        -Long categoriaId
+        -String titulo
+        -String descricao
+        -LocalDateTime dataHoraInicio
+        -LocalDateTime dataHoraFim
+        -int lembreteAntecedenciaMinutos
+        -StatusCompromisso status
+        +alterar(...)
+        +cancelar()
+        +concluir()
+        +validar(...)
+    }
+
+    class StatusCompromisso {
+        <<enumeration>>
+        AGENDADO
+        ALTERADO
+        CANCELADO
+        CONCLUIDO
+    }
+
+    class NotificacaoLembrete {
+        -Long id
+        -Long compromissoId
+        -String titulo
+        -String mensagem
+        -LocalDateTime criadaEm
+        -boolean lida
+    }
+
+    class UsuarioDAO {
+        <<interface>>
+    }
+
+    class CompromissoDAO {
+        <<interface>>
+    }
+
+    class CategoriaDAO {
+        <<interface>>
+    }
+
+    class NotificacaoLembreteDAO {
+        <<interface>>
+    }
+
+    class JDBCUsuarioDAO
+    class JDBCCompromissoDAO
+    class JDBCCategoriaDAO
+    class JDBCNotificacaoLembreteDAO
+
+    Usuario "1" --> "*" Compromisso
+    Categoria "1" --> "*" Compromisso
+    Compromisso "1" --> "0..1" NotificacaoLembrete
+    Compromisso --> StatusCompromisso
+
+    UsuarioDAO <|.. JDBCUsuarioDAO
+    CompromissoDAO <|.. JDBCCompromissoDAO
+    CategoriaDAO <|.. JDBCCategoriaDAO
+    NotificacaoLembreteDAO <|.. JDBCNotificacaoLembreteDAO

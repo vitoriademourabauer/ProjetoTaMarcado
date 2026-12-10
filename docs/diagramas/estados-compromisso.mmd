@@ -1,0 +1,9 @@
+stateDiagram-v2
+    direction LR
+    [*] --> AGENDADO
+    AGENDADO --> ALTERADO: alterar (dados válidos)
+    ALTERADO --> ALTERADO: alterar novamente (dados válidos)
+    AGENDADO --> CANCELADO: cancelar
+    ALTERADO --> CANCELADO: cancelar
+    AGENDADO --> CONCLUIDO: concluir
+    ALTERADO --> CONCLUIDO: concluir

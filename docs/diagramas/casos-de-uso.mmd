@@ -1,0 +1,40 @@
+flowchart LR
+    U[Usuário autenticado]
+
+    subgraph Sistema[TáMarcado!]
+        UC1[Criar conta]
+        UC2[Entrar no sistema]
+        UC3[Sair do sistema]
+        UC4[Criar compromisso]
+        UC5[Consultar compromissos]
+        UC6[Editar compromisso]
+        UC7[Cancelar compromisso]
+        UC8[Concluir compromisso]
+        UC9[Excluir compromisso]
+        UC10[Consultar categorias]
+        UC11[Consultar feriados]
+        UC12[Consultar notificações]
+        UC13[Marcar notificação como aberta]
+        UC14[Remover notificação]
+    end
+
+    G[Google]
+    B[BrasilAPI]
+
+    U --> UC1
+    U --> UC2
+    U --> UC3
+    U --> UC4
+    U --> UC5
+    U --> UC6
+    U --> UC7
+    U --> UC8
+    U --> UC9
+    U --> UC10
+    U --> UC11
+    U --> UC12
+    U --> UC13
+    U --> UC14
+    UC1 -.-> G
+    UC2 -.-> G
+    UC11 -.-> B
