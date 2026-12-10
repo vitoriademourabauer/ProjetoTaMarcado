@@ -2,6 +2,7 @@ const slides = Array.from(document.querySelectorAll(".slide"));
 const counter = document.querySelector("#counter");
 const previous = document.querySelector("#prev");
 const next = document.querySelector("#next");
+const themeToggle = document.querySelector("#theme-toggle");
 const diagramDialog = document.querySelector("#diagram-dialog");
 const diagramImage = document.querySelector("#diagram-image");
 const video = document.querySelector("#demo-video");
@@ -25,6 +26,11 @@ function showSlide(index) {
 
 previous.addEventListener("click", () => showSlide(current - 1));
 next.addEventListener("click", () => showSlide(current + 1));
+themeToggle.addEventListener("click", () => {
+  const isLight = document.body.classList.toggle("light-mode");
+  themeToggle.setAttribute("aria-pressed", String(isLight));
+  themeToggle.textContent = isLight ? "Modo escuro" : "Modo claro";
+});
 document.querySelector("#fullscreen").addEventListener("click", async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
